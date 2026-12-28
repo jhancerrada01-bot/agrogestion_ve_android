@@ -1,0 +1,1874 @@
+<!--
+  =============================================================================
+  SISTEMA: AgroGestión VE - Edición Exclusiva Fincas de Pequeña y Mediana Producción
+  AUTOR Y TITULAR DE DERECHOS: Jhan Cerrada
+  AÑO: 2026 | JURISDICCIÓN: República Bolivariana de Venezuela (SAPI)
+  AVISO LEGAL: Copyright (c) 2026 Jhan Cerrada. Todos los derechos reservados.
+  Queda estrictamente prohibida la reproducción, distribución, modificación,
+  descompilación o eliminación de avisos de autoría sin licencia escrita.
+  =============================================================================
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#13331f">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="application-name" content="AgroGestión VE">
+    <meta name="author" content="Jhan Cerrada">
+    <title>AgroGestión VE | © 2026 Jhan Cerrada</title>
+
+    <link id="pwa-manifest-link" rel="manifest" href="">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+        html, body {
+            font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+            overscroll-behavior-y: contain;
+            background-color: #f4f5f0;
+            color: #1c1917;
+        }
+        .touch-target { min-height: 46px; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .pb-safe-nav { padding-bottom: calc(5.8rem + env(safe-area-inset-bottom)); }
+        .bottom-nav-safe { padding-bottom: env(safe-area-inset-bottom); }
+        @media print { .no-print { display: none !important; } }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col select-none">
+
+    <!-- =====================================================================
+         PANTALLA DE BLOQUEO Y ACTIVACIÓN DE LICENCIA (BLINDAJE JHAN CERRADA)
+         ===================================================================== -->
+    <div id="license-lock-screen" class="fixed inset-0 z-50 bg-stone-950 text-white flex flex-col justify-between p-4 overflow-y-auto">
+        <div class="max-w-md w-full mx-auto my-auto space-y-4">
+            <div class="text-center space-y-1.5">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-600 to-amber-600 mx-auto flex items-center justify-center shadow-lg border border-white/15">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                </div>
+                <h1 class="text-xl font-extrabold tracking-tight">AgroGestión<span class="text-amber-400">VE</span></h1>
+                <p class="text-xs text-stone-400">Fincas de Pequeña y Mediana Producción · Venezuela</p>
+                <div class="inline-block px-3 py-1 rounded-full bg-stone-900 border border-stone-800 text-[11px] font-bold text-amber-400">
+                    Licenciado · Autor: <span id="lock-author-name">Jhan Cerrada</span>
+                </div>
+            </div>
+
+            <div class="bg-stone-900 border border-stone-800 rounded-3xl p-5 shadow-2xl space-y-3.5">
+                <div class="bg-stone-950 border border-stone-800 rounded-2xl p-3 flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-stone-400 block">ID Único de este Equipo</span>
+                        <code id="lock-device-id" class="text-sm font-extrabold text-emerald-400 tracking-wider">VE-0000-0000</code>
+                    </div>
+                    <button type="button" onclick="copyDeviceId()" class="px-3 py-2 rounded-xl bg-stone-800 active:bg-stone-700 text-xs font-bold text-white">
+                        Copiar ID
+                    </button>
+                </div>
+
+                <form onsubmit="activateSoftwareLicense(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-stone-300 mb-1">Nombre de la Finca / Agropecuaria</label>
+                        <input type="text" id="lic-holder-input" required placeholder="Ej. Hato La Esperanza / Finca El Páramo"
+                            class="w-full touch-target bg-stone-950 border border-stone-700 rounded-xl px-3.5 text-sm text-white focus:outline-none focus:border-amber-400">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-stone-300 mb-1">Clave de Licencia Autorizada</label>
+                        <input type="text" id="lic-key-input" required placeholder="JC-XXXX-XXXX-XXXX"
+                            class="w-full touch-target bg-stone-950 border border-stone-700 rounded-xl px-3.5 text-sm font-mono uppercase text-amber-300 focus:outline-none focus:border-amber-400">
+                    </div>
+                    <button type="submit" class="w-full touch-target bg-gradient-to-r from-emerald-600 to-emerald-500 active:opacity-90 text-white font-extrabold text-sm rounded-xl shadow-lg">
+                        Activar Licencia Oficial
+                    </button>
+                </form>
+
+                <div class="pt-2 border-t border-stone-800">
+                    <button type="button" onclick="activateDemoMode()" class="w-full touch-target bg-stone-800/80 active:bg-slate-700 text-stone-200 font-bold text-xs rounded-xl border border-stone-700">
+                        Iniciar Modo Evaluación (Demo 24h)
+                    </button>
+                </div>
+            </div>
+
+            <div class="text-center pt-1">
+                <button type="button" onclick="handleAuthorSecretTap()" class="text-[11px] text-stone-500 hover:text-stone-400 transition">
+                    © 2026 <strong class="text-stone-300">Jhan Cerrada</strong> · Todos los derechos reservados.<br>
+                    Protegido bajo Ley sobre el Derecho de Autor (SAPI - Venezuela)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         BARRA SUPERIOR ANDROID: AGROGESTIÓN VE + BCV + USDT + PLAZA
+         ===================================================================== -->
+    <header class="bg-emerald-950 text-white sticky top-0 z-40 shadow-md border-b border-emerald-900 no-print">
+        <div class="max-w-3xl mx-auto px-3 pt-2.5 pb-2">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center shadow shrink-0 border border-emerald-400/30">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9m0 0c0-3.5-3-6-6-6 0 3.5 2.5 6 6 6zm0 0c0-3.5 3-6 6-6 0 3.5-2.5 6-6 6z"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-extrabold text-base tracking-tight leading-none">AgroGestión<span class="text-amber-400">VE</span></span>
+                            <button onclick="openLicenseCertificate()" id="header-lic-badge" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/30 text-[9px] font-extrabold text-emerald-300 uppercase">
+                                PRO
+                            </button>
+                        </div>
+                    <button onclick="openLicenseCertificate()" class="px-2.5 py-1.5 rounded-xl bg-emerald-900/90 border border-emerald-700 text-[10px] font-bold text-amber-300 shrink-0">
+                        © Jhan Cerrada
+                    </button>
+                    <button onclick="openAndroidLinkModal()" class="px-2.5 py-1.5 rounded-xl bg-amber-500 text-stone-950 text-[10px] font-extrabold shrink-0">
+                        Android / PWA
+                    </button>
+                </div>
+            </div>
+
+            <!-- Control Cambiario Dual (BCV + USDT Binance) y Brecha -->
+            <div class="grid grid-cols-12 gap-1.5 mt-2 pt-2 border-t border-emerald-900 items-center">
+                <div class="col-span-5 flex items-center justify-between bg-emerald-900/80 border border-emerald-800 px-2 py-1 rounded-xl">
+                    <span class="text-[10px] font-extrabold text-emerald-300 shrink-0">BCV</span>
+                    <input type="number" id="bcv-input" inputmode="decimal" step="0.01" min="1"
+                        onchange="updateRates('bcv', this.value)"
+                        class="w-16 bg-stone-950 text-white font-extrabold text-xs px-1.5 py-0.5 rounded border border-emerald-700 focus:outline-none focus:border-emerald-400 text-right">
+                </div>
+
+                <div class="col-span-5 flex items-center justify-between bg-emerald-900/80 border border-emerald-800 px-2 py-1 rounded-xl">
+                    <span class="text-[10px] font-extrabold text-amber-400 shrink-0">USDT</span>
+                    <input type="number" id="usdt-input" inputmode="decimal" step="0.01" min="1"
+                        onchange="updateRates('usdt', this.value)"
+                        class="w-16 bg-stone-950 text-amber-300 font-extrabold text-xs px-1.5 py-0.5 rounded border border-emerald-700 focus:outline-none focus:border-amber-400 text-right">
+                </div>
+
+                <div class="col-span-2 bg-emerald-900/60 border border-emerald-800 py-1 rounded-xl text-center">
+                    <span class="text-[8px] text-emerald-300 block leading-none">Brecha</span>
+                    <span id="rate-spread-badge" class="text-[10px] font-extrabold text-amber-400">0%</span>
+                </div>
+            </div>
+
+            <!-- Selector de Plaza Mayorista / Jurisdicción -->
+            <div class="mt-1.5 flex items-center gap-1.5 bg-emerald-900/70 border border-emerald-800 px-2.5 py-1 rounded-xl">
+                <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/><circle cx="12" cy="11" r="2.5"/>
+                </svg>
+                <select id="global-city-select" onchange="changeCity(this.value)" class="bg-transparent text-white font-bold text-xs w-full truncate focus:outline-none"></select>
+            </div>
+        </div>
+    </header>
+
+    <!-- CINTA TÁCTIL DE PRECIOS MAYORISTAS, LECHE Y GANADO EN VIVO -->
+    <div class="bg-amber-950 text-amber-100 text-[11px] py-1.5 px-3 border-b border-amber-900 overflow-x-auto no-scrollbar no-print">
+        <div class="max-w-3xl mx-auto flex items-center gap-4 whitespace-nowrap" id="mobile-ticker"></div>
+    </div>
+
+    <!-- =====================================================================
+         CUERPO PRINCIPAL DE LA APLICACIÓN (EXCLUSIVO FINCAS)
+         ===================================================================== -->
+    <main class="flex-1 max-w-3xl w-full mx-auto px-3 pt-4 pb-safe-nav">
+
+        <!-- *****************************************************************
+             PESTAÑA 1: PANEL RURAL (RESUMEN FINCA, RENTABILIDAD Y ALERTAS)
+             ***************************************************************** -->
+        <section id="screen-dashboard" class="app-screen space-y-4">
+            <div id="dash-hero-card" class="rounded-2xl p-4 text-white shadow-lg bg-gradient-to-br from-emerald-800 via-emerald-900 to-stone-950"></div>
+
+            <div id="dash-kpis-grid" class="grid grid-cols-2 gap-3"></div>
+
+            <!-- Acciones Rápidas de Campo -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200">
+                <h2 class="text-xs font-extrabold uppercase tracking-wider text-stone-400 mb-3">Operaciones Rápidas de Finca</h2>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="openModal('modal-agro-lot')" class="touch-target bg-emerald-600 active:bg-emerald-700 text-white font-bold text-xs rounded-xl px-3">
+                        + Nuevo Lote / Hato
+                    </button>
+                    <button onclick="switchScreen('livestock')" class="touch-target bg-amber-500 active:bg-amber-400 text-stone-950 font-extrabold text-xs rounded-xl px-3">
+                        Leche & Carne Pie/Canal
+                    </button>
+                    <button onclick="switchScreen('sanitary')" class="touch-target bg-stone-100 active:bg-stone-200 text-stone-800 font-bold text-xs rounded-xl px-3 border border-stone-200">
+                        Control Sanitario & Insumos
+                    </button>
+                    <button onclick="switchScreen('markets')" class="touch-target bg-stone-100 active:bg-stone-200 text-stone-800 font-bold text-xs rounded-xl px-3 border border-stone-200">
+                        Precios Mercados / Leche
+                    </button>
+                </div>
+            </div>
+
+            <!-- Rentabilidad por Lote / Hato -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-sm font-extrabold text-stone-900">Rendimiento por Unidad Productiva</h2>
+                    <span id="dash-margin-pill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">0%</span>
+                </div>
+                <div id="dash-bars-container" class="space-y-3"></div>
+            </div>
+
+            <!-- Alertas Sanitarias y de Cosecha -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200">
+                <h2 class="text-sm font-extrabold text-stone-900 mb-2.5 flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+                    </svg>
+                    <span>Alertas Sanitarias, Retiros y Cosechas</span>
+                </h2>
+                <div id="dash-alerts-list" class="space-y-2 text-xs"></div>
+            </div>
+
+            <div class="text-center py-2">
+                <p id="protected-footer-seal" class="text-[11px] text-stone-400 font-medium">
+                    Licenciado por <strong class="text-stone-600">Jhan Cerrada</strong> · Todos los derechos reservados © 2026
+                </p>
+            </div>
+        </section>
+
+        <!-- *****************************************************************
+             PESTAÑA 2: LOTES, COSECHAS Y HATOS (PEQUEÑA Y MEDIANA PRODUCCIÓN)
+             ***************************************************************** -->
+        <section id="screen-lots" class="app-screen hidden space-y-4">
+            <div class="flex items-center justify-between bg-white p-3.5 rounded-2xl border border-stone-200 shadow-sm">
+                <select id="agro-scale-filter" onchange="renderAgroLots()" class="touch-target text-xs font-bold border border-stone-300 rounded-xl px-3 bg-stone-50">
+                    <option value="ALL">Todas las Escalas</option>
+                    <option value="Pequeña">Pequeña Prod. (0.5-10 ha)</option>
+                    <option value="Mediana">Mediana Prod. (10-100 ha)</option>
+                </select>
+                <button onclick="openModal('modal-agro-lot')" class="touch-target bg-emerald-600 active:bg-emerald-700 text-white text-xs font-extrabold px-4 rounded-xl shadow-sm">
+                    + Nuevo Lote / Hato
+                </button>
+            </div>
+            <div id="agro-lots-list" class="space-y-3"></div>
+        </section>
+
+        <!-- *****************************************************************
+             PESTAÑA 3: PRODUCCIÓN PECUARIA (LECHE CRUDA + CARNE PIE Y CANAL)
+             ***************************************************************** -->
+        <section id="screen-livestock" class="app-screen hidden space-y-4">
+            
+            <!-- Bloque 1: Precios Lácteos de la Plaza Seleccionada + Calculadora Lechera -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200 space-y-3">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase text-blue-700">Sector Lácteo · <span id="dairy-city-badge">Mérida</span></span>
+                        <h2 class="font-extrabold text-base text-stone-900">Leche Cruda y Queso al Mayor</h2>
+                    </div>
+                    <button onclick="switchScreen('markets')" class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 border border-blue-200 font-bold text-xs">
+                        Ver Plazas
+                    </button>
+                </div>
+
+                <!-- Tarjetas de Leche Caliente, Leche Fría y Queso en la Plaza Activa -->
+                <div id="dairy-plaza-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+
+                <!-- Calculadora de Producción Lechera Diaria y Mensual -->
+                <div class="bg-stone-900 text-white rounded-2xl p-3.5 space-y-3">
+                    <h3 class="font-extrabold text-xs uppercase tracking-wider text-amber-400">Calculadora de Ordeño y Rendimiento Lácteo</h3>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div>
+                            <label class="text-[10px] text-stone-400 block mb-1">Litros / Día</label>
+                            <input type="number" id="calc-milk-liters" inputmode="decimal" value="320" min="1" oninput="calcDairyProduction()"
+                                class="w-full touch-target bg-stone-800 border border-stone-700 rounded-xl px-2.5 text-xs font-extrabold text-white">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-stone-400 block mb-1">Modalidad Entrega</label>
+                            <select id="calc-milk-type" onchange="calcDairyProduction()" class="w-full touch-target bg-stone-800 border border-stone-700 rounded-xl px-2 text-xs font-bold text-white">
+                                <option value="caliente">Leche Caliente (Corral)</option>
+                                <option value="fria">Leche Fría (Tanque)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-stone-400 block mb-1">Relación Queso (L/kg)</label>
+                            <input type="number" id="calc-milk-cheese-ratio" inputmode="decimal" value="8.2" step="0.1" min="5" max="12" oninput="calcDairyProduction()"
+                                class="w-full touch-target bg-stone-800 border border-stone-700 rounded-xl px-2.5 text-xs font-extrabold text-emerald-400">
+                        </div>
+                    </div>
+                    <div id="calc-dairy-result" class="grid grid-cols-2 gap-2 pt-2 border-t border-stone-800 text-xs"></div>
+                </div>
+            </div>
+
+            <!-- Bloque 2: Precios Carne en Pie y en Canal -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200 space-y-3">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase text-amber-700">Cotización Cárnica</span>
+                        <h2 class="font-extrabold text-base text-stone-900">Carne en Pie y en Canal ($/kg)</h2>
+                    </div>
+                    <button onclick="openModal('modal-livestock-price')" class="px-3 py-2 rounded-xl bg-amber-500 text-stone-950 font-extrabold text-xs">
+                        Editar Precios
+                    </button>
+                </div>
+                <div id="livestock-prices-cards" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Bloque 3: Calculadora de Rendimiento Pie a Canal -->
+            <div class="bg-emerald-950 text-white rounded-2xl p-4 shadow-lg space-y-3">
+                <h3 class="font-extrabold text-sm text-amber-400">Calculadora de Beneficio: Pie vs. Canal</h3>
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="text-[10px] text-emerald-300 block mb-1">Categoría</label>
+                        <select id="calc-meat-cat" onchange="calcMeatYield()" class="w-full touch-target bg-emerald-900 border border-emerald-700 rounded-xl px-2 text-xs font-bold text-white"></select>
+                    </div>
+                    <div>
+                        <label class="text-[10px] text-emerald-300 block mb-1">Peso en Pie (kg)</label>
+                        <input type="number" id="calc-live-weight" inputmode="decimal" value="460" oninput="calcMeatYield()"
+                            class="w-full touch-target bg-emerald-900 border border-emerald-700 rounded-xl px-2.5 text-xs font-extrabold text-white">
+                    </div>
+                    <div>
+                        <label class="text-[10px] text-emerald-300 block mb-1">Rend. Canal %</label>
+                        <input type="number" id="calc-yield-pct" inputmode="decimal" value="54" min="40" max="75" oninput="calcMeatYield()"
+                            class="w-full touch-target bg-emerald-900 border border-emerald-700 rounded-xl px-2.5 text-xs font-extrabold text-amber-300">
+                    </div>
+                </div>
+                <div id="calc-meat-result" class="grid grid-cols-2 gap-2 pt-2 border-t border-emerald-800 text-xs"></div>
+            </div>
+        </section>
+
+        <!-- *****************************************************************
+             PESTAÑA 4: CONTROL SANITARIO E INVENTARIO DE INSUMOS
+             ***************************************************************** -->
+        <section id="screen-sanitary" class="app-screen hidden space-y-4">
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200 flex items-center justify-between">
+                <div>
+                    <h2 class="font-extrabold text-base text-stone-900">Plan Sanitario y Retiro</h2>
+                    <p class="text-[11px] text-stone-500">Vacunación, desparasitación y carencia de leche/carne</p>
+                </div>
+                <button onclick="openModal('modal-sanitary')" class="touch-target bg-emerald-600 text-white font-extrabold text-xs px-3.5 rounded-xl">
+                    + Evento Sanitario
+                </button>
+            </div>
+            <div id="sanitary-records-list" class="space-y-2.5"></div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200 space-y-3">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="font-extrabold text-base text-stone-900">Almacén de Insumos Rurales</h3>
+                        <p class="text-[11px] text-stone-500">Fertilizantes, alimentos balanceados y biológicos</p>
+                    </div>
+                    <button onclick="openModal('modal-agro-supply')" class="touch-target bg-emerald-600 text-white font-extrabold text-xs px-3.5 rounded-xl">
+                        + Insumo
+                    </button>
+                </div>
+                <button onclick="openImputeModal()" class="w-full touch-target bg-amber-500 active:bg-amber-400 text-stone-950 font-extrabold text-xs rounded-xl shadow-xs">
+                    Imputar Consumo de Insumo a un Lote / Hato
+                </button>
+                <div id="inventory-cards-list" class="space-y-2.5"></div>
+            </div>
+        </section>
+
+        <!-- *****************************************************************
+             PESTAÑA 5: MERCADOS ABIERTOS (LECHE Y RUBROS), TIENDAS Y LICENCIA
+             ***************************************************************** -->
+        <section id="screen-markets" class="app-screen hidden space-y-4">
+            <!-- Monitor de Mercados Abiertos y Precios de Leche por Ciudad -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200 space-y-3">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600">Precios Mayoristas y Lácteos</span>
+                        <h2 class="font-extrabold text-base text-stone-900">Mercados Abiertos de Venezuela</h2>
+                    </div>
+                    <button onclick="openModal('modal-market-price')" class="touch-target bg-amber-500 active:bg-amber-400 text-stone-950 text-xs font-extrabold px-3.5 rounded-xl">
+                        + Reportar Precio
+                    </button>
+                </div>
+                <!-- Filtro por Plaza / Ciudad -->
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="market-city-pills"></div>
+                <!-- Filtro rápido por categoría de rubro (Todos / Solo Lácteos / Cárnicos / Agrícolas) -->
+                <div class="grid grid-cols-4 gap-1.5 pt-1" id="market-category-filters">
+                    <button onclick="setMarketCatFilter('ALL')" id="mcat-ALL" class="mcat-btn py-1.5 rounded-lg text-[11px] font-extrabold bg-emerald-700 text-white">Todos</button>
+                    <button onclick="setMarketCatFilter('LACTEO')" id="mcat-LACTEO" class="mcat-btn py-1.5 rounded-lg text-[11px] font-extrabold bg-stone-100 text-stone-700">Leche/Queso</button>
+                    <button onclick="setMarketCatFilter('CARNICO')" id="mcat-CARNICO" class="mcat-btn py-1.5 rounded-lg text-[11px] font-extrabold bg-stone-100 text-stone-700">Carne</button>
+                    <button onclick="setMarketCatFilter('AGRICOLA')" id="mcat-AGRICOLA" class="mcat-btn py-1.5 rounded-lg text-[11px] font-extrabold bg-stone-100 text-stone-700">Agrícola</button>
+                </div>
+            </div>
+
+            <div id="markets-cards-list" class="space-y-2.5"></div>
+
+            <!-- Tiendas Agropecuarias Cercanas a la Jurisdicción -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200 space-y-3">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase text-emerald-700">Proveedores Mérida / Sucre / El Vigía</span>
+                        <h3 class="font-extrabold text-sm text-stone-900">Tiendas Agropecuarias Cercanas</h3>
+                    </div>
+                    <button onclick="openModal('modal-agro-store')" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs">
+                        + Tienda
+                    </button>
+                </div>
+                <div id="agro-stores-list" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Certificado de Licencia y Respaldo Offline -->
+            <div class="bg-stone-900 text-white rounded-2xl p-4 shadow-md space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">Propiedad Intelectual · SAPI VE</span>
+                    <span id="more-lic-status" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">ACTIVA</span>
+                </div>
+                <h3 class="font-extrabold text-sm">Certificado de Licencia — Jhan Cerrada</h3>
+                <p id="more-lic-summary" class="text-xs text-stone-300"></p>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button onclick="openLicenseCertificate()" class="touch-target bg-amber-500 text-stone-950 font-extrabold text-xs rounded-xl">
+                        Ver Certificado
+                    </button>
+                    <button onclick="openAuthorKeygenPrompt()" class="touch-target bg-stone-800 border border-stone-700 text-stone-200 font-bold text-xs rounded-xl">
+                        Panel Autor (PIN)
+                    </button>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button onclick="openAndroidLinkModal()" class="touch-target bg-amber-500 text-stone-950 font-extrabold text-xs rounded-xl">
+                        Enlace y Guía Android
+                    </button>
+                    <button onclick="downloadStandaloneHtml()" class="touch-target bg-emerald-600 text-white font-extrabold text-xs rounded-xl">
+                        Descargar .HTML
+                    </button>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button onclick="downloadBackupJSON()" class="touch-target bg-emerald-700 text-white font-bold text-xs rounded-xl">
+                        Respaldo JSON
+                    </button>
+                    <label class="touch-target bg-stone-800 text-stone-200 font-bold text-xs rounded-xl flex items-center justify-center cursor-pointer border border-stone-700">
+                        <span>Importar JSON</span>
+                        <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden">
+                    </label>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         BARRA DE NAVEGACIÓN INFERIOR FIJA TIPO APP ANDROID (EXCLUSIVA FINCAS)
+         ===================================================================== -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-stone-200 shadow-2xl z-40 bottom-nav-safe no-print">
+        <div class="max-w-3xl mx-auto grid grid-cols-5">
+            <button onclick="switchScreen('dashboard')" id="nav-btn-dashboard" class="bottom-nav-btn flex flex-col items-center justify-center py-2 text-emerald-700">
+                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                </svg>
+                <span class="text-[10px] font-bold">Panel Rural</span>
+            </button>
+
+            <button onclick="switchScreen('lots')" id="nav-btn-lots" class="bottom-nav-btn flex flex-col items-center justify-center py-2 text-stone-400">
+                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9m0 0c0-3.5-3-6-6-6 0 3.5 2.5 6 6 6zm0 0c0-3.5 3-6 6-6 0 3.5-2.5 6-6 6z"/>
+                </svg>
+                <span class="text-[10px] font-bold">Cosechas</span>
+            </button>
+
+            <button onclick="switchScreen('livestock')" id="nav-btn-livestock" class="bottom-nav-btn flex flex-col items-center justify-center py-2 text-stone-400">
+                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M5 6v12a2 2 0 002 2h10a2 2 0 002-2V6M9 10h6"/>
+                </svg>
+                <span class="text-[10px] font-bold">Leche/Carne</span>
+            </button>
+
+            <button onclick="switchScreen('sanitary')" id="nav-btn-sanitary" class="bottom-nav-btn flex flex-col items-center justify-center py-2 text-stone-400">
+                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+                <span class="text-[10px] font-bold">Sanidad</span>
+            </button>
+
+            <button onclick="switchScreen('markets')" id="nav-btn-markets" class="bottom-nav-btn flex flex-col items-center justify-center py-2 text-stone-400">
+                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                </svg>
+                <span class="text-[10px] font-bold">Mercados</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- =====================================================================
+         MODALES OPERATIVOS Y DE BLINDAJE DE AUTOR
+         ===================================================================== -->
+
+    <!-- Modal Certificado de Licencia -->
+    <div id="modal-license-cert" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-stone-950/75">
+        <div class="bg-white rounded-3xl w-full max-w-md p-5 space-y-3 shadow-2xl border border-stone-200">
+            <div class="flex justify-between items-center border-b border-stone-100 pb-2.5">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase text-emerald-700">Registro de Autoría · Venezuela</span>
+                    <h3 class="font-extrabold text-base text-stone-900">Certificado Digital de Licencia</h3>
+                </div>
+                <button onclick="closeModal('modal-license-cert')" class="p-2 text-stone-400 font-bold">✕</button>
+            </div>
+            <div id="license-cert-details" class="bg-stone-50 border border-stone-200 rounded-2xl p-3.5 text-xs space-y-1.5 text-stone-700"></div>
+            <p class="text-[11px] text-stone-500 leading-relaxed">
+                Obra intelectual exclusiva de <strong>Jhan Cerrada</strong> (2026). Licencia de uso vinculada al identificador único de este dispositivo. Prohibida su copia o distribución no autorizada.
+            </p>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button onclick="deactivateDeviceLicense()" class="touch-target bg-rose-50 text-rose-700 border border-rose-200 font-bold text-xs rounded-xl">
+                    Cambiar / Bloquear
+                </button>
+                <button onclick="closeModal('modal-license-cert')" class="touch-target bg-stone-900 text-white font-extrabold text-xs rounded-xl">
+                    Entendido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Generador de Claves de Licencia (Exclusivo Autor: Jhan Cerrada) -->
+    <div id="modal-author-keygen" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-stone-950/80">
+        <div class="bg-stone-900 text-white border border-amber-500/40 rounded-3xl w-full max-w-md p-5 space-y-3 shadow-2xl">
+            <div class="flex justify-between items-center border-b border-stone-800 pb-2">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase text-amber-400">Herramienta Exclusiva del Autor</span>
+                    <h3 class="font-extrabold text-base">Generador de Licencias — Jhan Cerrada</h3>
+                </div>
+                <button onclick="closeModal('modal-author-keygen')" class="p-2 text-stone-400 font-bold">✕</button>
+            </div>
+            <div class="space-y-2.5 text-xs">
+                <div>
+                    <label class="block text-stone-400 font-bold mb-1">PIN de Seguridad del Autor</label>
+                    <input type="password" id="kg-author-pin" inputmode="numeric" placeholder="PIN (2026)" class="w-full touch-target bg-stone-950 border border-stone-700 rounded-xl px-3 text-white">
+                </div>
+                <div>
+                    <label class="block text-stone-400 font-bold mb-1">ID de Equipo del Cliente (ej. VE-A1B2-C3D4)</label>
+                    <input type="text" id="kg-device-id" placeholder="VE-XXXX-XXXX" class="w-full touch-target bg-stone-950 border border-stone-700 rounded-xl px-3 font-mono uppercase text-emerald-400">
+                </div>
+                <div>
+                    <label class="block text-stone-400 font-bold mb-1">Nombre de la Finca del Cliente</label>
+                    <input type="text" id="kg-holder-name" placeholder="Nombre exacto del licenciatario" class="w-full touch-target bg-stone-950 border border-stone-700 rounded-xl px-3 text-white">
+                </div>
+                <button type="button" onclick="generateClientSerial()" class="w-full touch-target bg-amber-500 text-stone-950 font-extrabold text-xs rounded-xl">
+                    Generar Clave Oficial para Finca
+                </button>
+                <div id="kg-output-box" class="hidden bg-stone-950 border border-emerald-500/40 rounded-2xl p-3 text-center space-y-1">
+                    <span class="text-[10px] text-stone-400 block">Serial Generado:</span>
+                    <code id="kg-generated-serial" class="text-base font-extrabold text-emerald-400 tracking-wider block"></code>
+                    <button type="button" onclick="copyGeneratedSerial()" class="mt-1 px-3 py-1.5 rounded-lg bg-stone-800 text-xs font-bold text-white">
+                        Copiar Clave
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Nuevo Lote / Hato -->
+    <div id="modal-agro-lot" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center bg-stone-950/60">
+        <div class="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 space-y-3 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center pb-2 border-b border-stone-100">
+                <h3 class="font-extrabold text-base">Nuevo Lote Agrícola o Hato</h3>
+                <button onclick="closeModal('modal-agro-lot')" class="p-2 text-stone-400 font-bold">✕</button>
+            </div>
+            <form onsubmit="saveNewAgroLot(event)" class="space-y-3">
+                <input type="text" id="new-lot-name" required placeholder="Nombre (Ej. Hato Santa Rosa - Ordeño)" class="w-full touch-target text-sm border border-stone-300 rounded-xl px-3">
+                <div class="grid grid-cols-2 gap-2">
+                    <select id="new-lot-scale" class="touch-target text-xs font-bold border border-stone-300 rounded-xl px-3 bg-white">
+                        <option value="Pequeña">Pequeña Prod.</option>
+                        <option value="Mediana">Mediana Prod.</option>
+                    </select>
+                    <select id="new-lot-rubro" class="touch-target text-xs font-bold border border-stone-300 rounded-xl px-3 bg-white"></select>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="text" id="new-lot-size" required placeholder="Área/Cabezas (Ej. 35 Vacas)" class="touch-target text-xs border border-stone-300 rounded-xl px-3">
+                    <input type="number" id="new-lot-yield" inputmode="numeric" required min="1" placeholder="Producción Est. (L / kg)" class="touch-target text-xs border border-stone-300 rounded-xl px-3">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="number" id="new-lot-cost" inputmode="decimal" step="0.01" required placeholder="Inversión ($ USD)" class="touch-target text-xs border border-stone-300 rounded-xl px-3">
+                    <input type="number" id="new-lot-progress" inputmode="numeric" min="5" max="100" value="30" placeholder="Avance %" class="touch-target text-xs border border-stone-300 rounded-xl px-3">
+                </div>
+                <input type="text" id="new-lot-notes" required placeholder="Nota técnica / Próxima labor" class="w-full touch-target text-xs border border-stone-300 rounded-xl px-3">
+                <button type="submit" class="w-full touch-target bg-emerald-600 text-white font-extrabold text-sm rounded-xl">Guardar Unidad</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Editar Precios Pecuarios Pie / Canal -->
+    <div id="modal-livestock-price" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center bg-stone-950/60">
+        <div class="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 space-y-3">
+            <div class="flex justify-between items-center pb-2 border-b border-stone-100">
+                <h3 class="font-extrabold text-base">Actualizar Precio Carne Pie / Canal</h3>
+                <button onclick="closeModal('modal-livestock-price')" class="p-2 text-stone-400 font-bold">✕</button>
+            </div>
+            <form onsubmit="saveLivestockPrice(event)" class="space-y-3">
+                <select id="ls-cat-select" onchange="loadSelectedLivestockPrice()" class="w-full touch-target text-xs font-bold border border-stone-300 rounded-xl px-3 bg-white"></select>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="text-[10px] font-bold text-stone-500">Precio en Pie ($/kg)</label>
+                        <input type="number" id="ls-live-input" inputmode="decimal" step="0.01" required class="w-full touch-target text-sm font-bold border border-stone-300 rounded-xl px-3">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-stone-500">Precio en Canal ($/kg)</label>
+                        <input type="number" id="ls-carcass-input" inputmode="decimal" step="0.01" required class="w-full touch-target text-sm font-bold border border-stone-300 rounded-xl px-3">
+                    </div>
+                </div>
+                <button type="submit" class="w-full touch-target bg-amber-500 text-stone-950 font-extrabold text-sm rounded-xl">Guardar Cotización Pecuaria</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Nuevo Evento Sanitario -->
+    <div id="modal-sanitary" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center bg-stone-950/60">
+        <div class="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 space-y-3">
+            <div class="flex justify-between items-center pb-2 border-b border-stone-100">
+                <h3 class="font-extrabold text-base">Registrar Control Sanitario</h3>
+                <button onclick="closeModal('modal-sanitary')" class="p-2 text-stone-400 font-bold">✕</button>
+            </div>
+            <form onsubmit="saveSanitaryEvent(event)" class="space-y-3">
+                <input type="text" id="san-lot" required placeholder="Hato / Lote Animal (Ej. Hato La Esperanza - 42 vacas)" class="w-full touch-target text-xs border border-stone-300 rounded-xl px-3">
+                <div class="grid grid-cols-2 gap-2">
+                    <select id="san-type" class="touch-target text-xs font-bold border border-stone-300 rounded-xl px-3 bg-white">
+                        <option value="Vacunación">Vacunación (Aftosa/Clostridial)</option>
+                        <option value="Desparasitación">Desparasitación / Baño</option>
+                        <option value="Antibiótico (Retiro)">Antibiótico (Periodo Retiro)</option>
+                        <option value="Reproducción / Palpación">Reproducción / Palpación</option>
+                    </select>
+                    <input type="text" id="san-product" required placeholder="Producto / Biológico" class="touch-target text-xs border border-stone-300 rounded-xl px-3">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="text-[10px] font-bold text-stone-500">Días Retiro Leche/Carne</label>
+                        <input type="number" id="san-withdrawal" inputmode="numeric" value="0" min="0" class="w-full touch-target text-xs border border-stone-300 rounded-xl px-3">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-stone-500">Próximo Refuerzo</label>
+                        <input type="date" id="san-next-date" required class="w-full touch-target text-xs border border-stone-300 rounded-xl px-3">
+                    </div>
+                </div>
+                <button type="submit" class="w-full touch-target bg-emerald-600 text-white font-extrabold text-sm rounded-xl">Guardar Registro Sanitario</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Nueva Tienda Agropecuaria -->
+    <div id="modal-agro-store" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center bg-stone-950/60">
+        <div class="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 space-y-3">
+            <div class="flex justify-between items-center pb-2 border-b border-stone-100">
+                <h3 class="font-extrabold text-base">Agregar Tienda Agropecuaria</h3>
+                <button onclick="closeModal('modal-agro-store')" class="p-2 text-stone-400 font-bold">✕</button>
+            </div>
+            <form onsubmit="saveNewAgroStore(event)" class="space-y-3">
+                <input type="text" id="st-name" required placeholder="Nombre de la Agropecuaria" class="w-full touch-target text-xs border border-stone-300 rounded-xl px-3">
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="text" id="st-zone" required placeholder="Municipio / Sector" class="touch-target text-xs border border-stone-300 rounded-xl px-3">
+                    <input type="tel" id="st-phone" required placeholder="Teléfono / WhatsApp" class="touch-target text-xs border border-stone-300 rounded-xl px-3">
+                </div>
+                <input type="text" id="st-specialty" required placeholder="Especialidad (Biológicos, alimentos, semillas...)" class="w-full touch-target text-xs border border-stone-300 rounded-xl px-3">
+                <button type="submit" class="w-full touch-target bg-emerald-600 text-white font-extrabold text-sm rounded-xl">Guardar Proveedor</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Nuevo Insumo Agropecuario -->
+    <div id="modal-agro-supply" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center bg-stone-950/60">
+        <div class="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 space-y-3">
+            <div class="flex justify-between items-center pb-2 border-b border-stone-100">
+                <h3 class="font-extrabold text-base">Nuevo Insumo Agrícola / Veterinario</h3>
+                <button onclick="closeModal('modal-agro-supply')" class="p-2 text-stone-400 font-bold">✕</button>
+            </div>
+            <form onsubmit="saveNewAgroSupply(event)" class="space-y-3">
+                <input type="text" id="new-sup-name" required placeholder="Nombre (Ej. Alimento Lechero 40kg)" class="w-full touch-target text-sm border border-stone-300 rounded-xl px-3">
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="number" id="new-sup-qty" inputmode="numeric" required min="1" placeholder="Cantidad" class="touch-target text-sm border border-stone-300 rounded-xl px-3">
+                    <input type="number" id="new-sup-cost" inputmode="decimal" step="0.01" required placeholder="Costo Unit ($)" class="touch-target text-sm border border-stone-300 rounded-xl px-3">
+                </div>
+                <button type="submit" class="w-full touch-target bg-emerald-600 text-white font-extrabold text-sm rounded-xl">Registrar Insumo</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Imputar Insumo a Lote -->
+    <div id="modal-impute-supply" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center bg-stone-950/60">
+        <div class="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 space-y-3">
+            <div class="flex justify-between items-center pb-2 border-b border-stone-100">
+                <h3 class="font-extrabold text-base">Imputar Consumo a Lote / Hato</h3>
+                <button onclick="closeModal('modal-impute-supply')" class="p-2 text-stone-400 font-bold">✕</button>
+            </div>
+            <form onsubmit="executeImputeSupply(event)" class="space-y-3">
+                <select id="imp-sup-select" class="w-full touch-target text-xs font-bold border border-stone-300 rounded-xl px-3 bg-white"></select>
+                <select id="imp-lot-select" class="w-full touch-target text-xs font-bold border border-stone-300 rounded-xl px-3 bg-white"></select>
+                <input type="number" id="imp-qty" inputmode="numeric" required min="1" value="1" placeholder="Cantidad a consumir" class="w-full touch-target text-sm border border-stone-300 rounded-xl px-3">
+                <button type="submit" class="w-full touch-target bg-amber-500 text-stone-950 font-extrabold text-sm rounded-xl">Descontar e Imputar Costo</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Reportar Precio Mercado Abierto (Leche, Queso, Carne, Cultivos) -->
+    <div id="modal-market-price" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center bg-stone-950/60">
+        <div class="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 space-y-3">
+            <div class="flex justify-between items-center pb-2 border-b border-stone-100">
+                <h3 class="font-extrabold text-base">Actualizar Precio Mercado / Leche</h3>
+                <button onclick="closeModal('modal-market-price')" class="p-2 text-stone-400 font-bold">✕</button>
+            </div>
+            <form onsubmit="saveNewMarketPrice(event)" class="space-y-3">
+                <select id="mkt-modal-city" class="w-full touch-target text-xs font-bold border border-stone-300 rounded-xl px-3 bg-white"></select>
+                <select id="mkt-modal-rubro" class="w-full touch-target text-xs font-bold border border-stone-300 rounded-xl px-3 bg-white"></select>
+                <input type="number" id="mkt-modal-price" inputmode="decimal" step="0.01" min="0.05" required placeholder="Precio USD ($ por L o kg)" class="w-full touch-target text-sm border border-stone-300 rounded-xl px-3">
+                <button type="submit" class="w-full touch-target bg-amber-500 text-stone-950 font-extrabold text-sm rounded-xl">Actualizar Plaza</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Despacho / Guía Rural -->
+    <div id="modal-agro-dispatch" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center bg-stone-950/60">
+        <div class="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 space-y-3">
+            <div class="flex justify-between items-center pb-2 border-b border-stone-100">
+                <h3 class="font-extrabold text-base">Despachar / Vender Producción</h3>
+                <button onclick="closeModal('modal-agro-dispatch')" class="p-2 text-stone-400 font-bold">✕</button>
+            </div>
+            <form onsubmit="executeAgroDispatch(event)" class="space-y-3">
+                <input type="hidden" id="disp-lot-id">
+                <div id="disp-lot-title" class="text-xs font-bold text-emerald-800 bg-emerald-50 p-2.5 rounded-xl"></div>
+                <input type="text" id="disp-buyer" required value="Receptoría Láctea / Mayorista" placeholder="Comprador / Receptoría" class="w-full touch-target text-xs border border-stone-300 rounded-xl px-3">
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="text-[10px] font-bold text-stone-500">Cantidad (L / kg)</label>
+                        <input type="number" id="disp-qty" inputmode="decimal" required min="1" class="w-full touch-target text-sm border border-stone-300 rounded-xl px-3">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-stone-500">Precio ($/und)</label>
+                        <input type="number" id="disp-price" inputmode="decimal" step="0.01" required min="0.01" class="w-full touch-target text-sm border border-stone-300 rounded-xl px-3">
+                    </div>
+                </div>
+                <button type="submit" class="w-full touch-target bg-emerald-600 text-white font-extrabold text-sm rounded-xl">Emitir Guía de Despacho</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Guía Imprimible -->
+    <div id="modal-receipt" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-stone-950/70">
+        <div class="bg-white rounded-2xl w-full max-w-sm p-5 space-y-3 shadow-2xl">
+            <div id="receipt-body" class="text-xs space-y-2"></div>
+            <div class="grid grid-cols-2 gap-2 pt-3 no-print">
+                <button onclick="window.print()" class="touch-target bg-stone-800 text-white font-bold text-xs rounded-xl">Imprimir / PDF</button>
+                <button onclick="closeModal('modal-receipt')" class="touch-target bg-emerald-600 text-white font-bold text-xs rounded-xl">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Enlace y Guía de Instalación Android / PWA -->
+    <div id="modal-android-link" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-stone-950/75">
+        <div class="bg-white rounded-3xl w-full max-w-md p-5 space-y-3.5 shadow-2xl border border-stone-200">
+            <div class="flex justify-between items-center border-b border-stone-100 pb-2.5">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase text-emerald-700">Distribución Móvil · Offline PWA</span>
+                    <h3 class="font-extrabold text-base text-stone-900">Enlace y Guía Android</h3>
+                </div>
+                <button onclick="closeModal('modal-android-link')" class="p-2 text-stone-400 font-bold">✕</button>
+            </div>
+
+            <div class="bg-stone-900 text-white rounded-2xl p-3 space-y-2">
+                <span class="text-[10px] uppercase font-bold text-amber-400 block">Enlace Actual / Compartible</span>
+                <div class="flex items-center gap-2">
+                    <input id="android-share-url" type="text" readonly
+                        class="w-full bg-stone-950 border border-stone-700 rounded-xl px-3 py-2 text-xs font-mono text-emerald-300 focus:outline-none">
+                    <button type="button" onclick="copyAndroidShareUrl()" class="px-3 py-2 rounded-xl bg-amber-500 text-stone-950 font-extrabold text-xs shrink-0">
+                        Copiar
+                    </button>
+                </div>
+                <p id="android-url-hint" class="text-[10px] text-stone-400"></p>
+            </div>
+
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-xs text-stone-700 space-y-1.5">
+                <strong class="text-emerald-900 block">Instalar como App en Android (Chrome):</strong>
+                <p>1. Abre el enlace o el archivo <code>agrogestion_ve_android.html</code> en Google Chrome.</p>
+                <p>2. Toca el menú <strong>⋮</strong> (arriba a la derecha) y elige <strong>«Instalar aplicación»</strong> o <strong>«Agregar a la pantalla principal»</strong>.</p>
+                <p>3. Envía el ID <code>VE-XXXX-XXXX</code> a <strong>Jhan Cerrada</strong> para activar la licencia oficial de tu finca.</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+                <button id="btn-pwa-install" type="button" onclick="triggerPwaInstall()" class="touch-target bg-emerald-600 text-white font-extrabold text-xs rounded-xl">
+                    Instalar Ahora
+                </button>
+                <button type="button" onclick="downloadStandaloneHtml()" class="touch-target bg-stone-900 text-white font-extrabold text-xs rounded-xl">
+                    Descargar .HTML
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Android Snackbar -->
+    <div id="snackbar" class="fixed bottom-20 left-4 right-4 max-w-md mx-auto z-50 hidden bg-stone-900 text-white px-4 py-3 rounded-2xl shadow-2xl text-xs font-bold flex items-center justify-between border border-emerald-600">
+        <span id="snackbar-text">Listo</span>
+        <span class="text-emerald-400">✓</span>
+    </div>
+
+    <!-- =====================================================================
+         LÓGICA BLINDADA DE AUTORÍA (JHAN CERRADA) Y MOTOR AGROPECUARIO VE
+         ===================================================================== -->
+    <script>
+        (function () {
+            "use strict";
+
+            const _AUTHOR_OWNER = Object.freeze({
+                name: "Jhan Cerrada",
+                year: "2026",
+                masterKey: "JHAN-MASTER-2026",
+                authorPin: "2026",
+                salt: "JC_SAPI_VE_2026_BLINDAJE"
+            });
+
+            // 1. Protección Anti-Manipulación y Verificación de Integridad
+            document.addEventListener("contextmenu", function (e) {
+                if (e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA") e.preventDefault();
+            });
+
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "F12" || (e.ctrlKey && e.shiftKey && ["I", "J", "C"].includes(e.key)) || (e.ctrlKey && e.key === "u")) {
+                    e.preventDefault();
+                    toast("Código protegido · Autor: Jhan Cerrada");
+                }
+            });
+
+            setInterval(function () {
+                const seal = document.getElementById("protected-footer-seal");
+                if (!seal || !seal.textContent.includes(_AUTHOR_OWNER.name)) {
+                    document.body.innerHTML = `<div style="background:#0c0a09;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:sans-serif;"><div><h2 style="color:#fbbf24;font-size:20px;font-weight:800;">ALERTA DE INTEGRIDAD DE SOFTWARE</h2><p style="font-size:13px;color:#d6d3d1;margin-top:8px;">Autor Titular: <strong>${_AUTHOR_OWNER.name}</strong> (© ${_AUTHOR_OWNER.year}).</p></div></div>`;
+                }
+            }, 4000);
+
+            // 2. Huella de Dispositivo y Validación de Serial
+            function getOrCreateDeviceId() {
+                let storedId = localStorage.getItem("gestorve_hw_id");
+                if (storedId && /^VE-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(storedId)) return storedId;
+                const rawSig = [navigator.userAgent, navigator.language, screen.width + "x" + screen.height, new Date().getTimezoneOffset(), Math.random().toString(36).substring(2, 8)].join("|");
+                let hash1 = 0x811c9dc5, hash2 = 0x1b873593;
+                for (let i = 0; i < rawSig.length; i++) {
+                    const ch = rawSig.charCodeAt(i);
+                    hash1 ^= ch; hash1 = Math.imul(hash1, 0x01000193);
+                    hash2 ^= (ch << (i % 8)); hash2 = Math.imul(hash2, 0x85ebca6b);
+                }
+                const partA = Math.abs(hash1).toString(36).toUpperCase().padStart(4, "X").slice(0, 4);
+                const partB = Math.abs(hash2).toString(36).toUpperCase().padStart(4, "Z").slice(0, 4);
+                storedId = `VE-${partA}-${partB}`;
+                localStorage.setItem("gestorve_hw_id", storedId);
+                return storedId;
+            }
+
+            function computeExpectedSerial(deviceId, holderName) {
+                const normalized = (deviceId.trim().toUpperCase() + "::" + holderName.trim().toUpperCase() + "::" + _AUTHOR_OWNER.salt);
+                let h1 = 5381, h2 = 52711, h3 = 982451653;
+                for (let i = 0; i < normalized.length; i++) {
+                    const c = normalized.charCodeAt(i);
+                    h1 = ((h1 << 5) + h1) ^ c;
+                    h2 = ((h2 << 5) + h2) + c;
+                    h3 = Math.imul(h3 ^ c, 2654435761);
+                }
+                const s1 = Math.abs(h1).toString(36).toUpperCase().padStart(4, "A").slice(0, 4);
+                const s2 = Math.abs(h2).toString(36).toUpperCase().padStart(4, "B").slice(0, 4);
+                const s3 = Math.abs(h3).toString(36).toUpperCase().padStart(4, "C").slice(0, 4);
+                return `JC-${s1}-${s2}-${s3}`;
+            }
+
+            const DEVICE_ID = getOrCreateDeviceId();
+
+            function getLicenseState() {
+                try { return JSON.parse(localStorage.getItem("gestorve_license_record")) || null; } catch (e) { return null; }
+            }
+
+            function checkLicenseValidity() {
+                const lic = getLicenseState();
+                const lockScreen = document.getElementById("license-lock-screen");
+                document.getElementById("lock-device-id").textContent = DEVICE_ID;
+
+                if (!lic) { lockScreen.classList.remove("hidden"); return false; }
+
+                if (lic.type === "DEMO") {
+                    if (Date.now() - lic.issuedAt > 24 * 60 * 60 * 1000) {
+                        localStorage.removeItem("gestorve_license_record");
+                        lockScreen.classList.remove("hidden");
+                        return false;
+                    }
+                    lockScreen.classList.add("hidden");
+                    updateLicenseBadges(lic);
+                    return true;
+                }
+
+                const validSerial = computeExpectedSerial(DEVICE_ID, lic.holder);
+                if (lic.deviceId === DEVICE_ID && (lic.key === validSerial || lic.key === _AUTHOR_OWNER.masterKey)) {
+                    lockScreen.classList.add("hidden");
+                    updateLicenseBadges(lic);
+                    return true;
+                }
+                lockScreen.classList.remove("hidden");
+                return false;
+            }
+
+            function updateLicenseBadges(lic) {
+                const headerBadge = document.getElementById("header-lic-badge");
+                const moreSummary = document.getElementById("more-lic-summary");
+                const moreStatus = document.getElementById("more-lic-status");
+                if (lic.type === "DEMO") {
+                    headerBadge.textContent = "DEMO 24H";
+                    moreStatus.textContent = "EVALUACIÓN 24H";
+                    moreSummary.innerHTML = `Finca: <strong>${lic.holder}</strong> · Equipo: <code>${DEVICE_ID}</code>`;
+                } else {
+                    headerBadge.textContent = "PRO OFICIAL";
+                    moreStatus.textContent = "LICENCIA OFICIAL";
+                    moreSummary.innerHTML = `Finca: <strong>${lic.holder}</strong> · Equipo: <code>${DEVICE_ID}</code> · Autor: <strong>${_AUTHOR_OWNER.name}</strong>`;
+                }
+            }
+
+            window.activateSoftwareLicense = function (e) {
+                e.preventDefault();
+                const holder = document.getElementById("lic-holder-input").value.trim();
+                const key = document.getElementById("lic-key-input").value.trim().toUpperCase();
+                if (key === computeExpectedSerial(DEVICE_ID, holder) || key === _AUTHOR_OWNER.masterKey) {
+                    localStorage.setItem("gestorve_license_record", JSON.stringify({
+                        type: "OFFICIAL", holder, deviceId: DEVICE_ID, key, author: _AUTHOR_OWNER.name, issuedAt: Date.now()
+                    }));
+                    checkLicenseValidity();
+                    toast("¡Licencia Oficial activada!");
+                } else {
+                    toast("Clave inválida para este equipo");
+                }
+            };
+
+            window.activateDemoMode = function () {
+                const holder = document.getElementById("lic-holder-input").value.trim() || "Finca Evaluación";
+                localStorage.setItem("gestorve_license_record", JSON.stringify({
+                    type: "DEMO", holder, deviceId: DEVICE_ID, author: _AUTHOR_OWNER.name, issuedAt: Date.now()
+                }));
+                checkLicenseValidity();
+                toast("Modo Evaluación 24h activado");
+            };
+
+            window.copyDeviceId = function () {
+                const temp = document.createElement("textarea");
+                temp.value = DEVICE_ID;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand("copy");
+                document.body.removeChild(temp);
+                toast("ID copiado: " + DEVICE_ID);
+            };
+
+            window.openLicenseCertificate = function () {
+                const lic = getLicenseState() || { type: "PENDIENTE", holder: "No activado", issuedAt: Date.now() };
+                document.getElementById("license-cert-details").innerHTML = `
+                    <div><strong>Software:</strong> AgroGestión VE (Edición Fincas)</div>
+                    <div><strong>Autor y Titular:</strong> ${_AUTHOR_OWNER.name} (© ${_AUTHOR_OWNER.year})</div>
+                    <div><strong>Finca Licenciada:</strong> ${lic.holder}</div>
+                    <div><strong>ID de Dispositivo:</strong> <code class="font-bold text-emerald-700">${DEVICE_ID}</code></div>
+                    <div><strong>Tipo:</strong> ${lic.type === "OFFICIAL" ? "Licencia Oficial Permanente" : "Evaluación Temporal (24h)"}</div>
+                `;
+                openModal("modal-license-cert");
+            };
+
+            window.deactivateDeviceLicense = function () {
+                localStorage.removeItem("gestorve_license_record");
+                closeModal("modal-license-cert");
+                checkLicenseValidity();
+            };
+
+            let _tapCounter = 0, _tapTimer = null;
+            window.handleAuthorSecretTap = function () {
+                _tapCounter++;
+                clearTimeout(_tapTimer);
+                _tapTimer = setTimeout(() => { _tapCounter = 0; }, 2000);
+                if (_tapCounter >= 5) {
+                    _tapCounter = 0;
+                    document.getElementById("kg-device-id").value = DEVICE_ID;
+                    openModal("modal-author-keygen");
+                }
+            };
+
+            window.openAuthorKeygenPrompt = function () {
+                document.getElementById("kg-device-id").value = DEVICE_ID;
+                openModal("modal-author-keygen");
+            };
+
+            window.generateClientSerial = function () {
+                const pin = document.getElementById("kg-author-pin").value.trim();
+                if (pin !== _AUTHOR_OWNER.authorPin) return toast("PIN de autor incorrecto");
+                const targetDev = document.getElementById("kg-device-id").value.trim().toUpperCase();
+                const targetHolder = document.getElementById("kg-holder-name").value.trim();
+                if (!targetDev || !targetHolder) return toast("Completa ID de equipo y nombre de finca");
+                document.getElementById("kg-generated-serial").textContent = computeExpectedSerial(targetDev, targetHolder);
+                document.getElementById("kg-output-box").classList.remove("hidden");
+            };
+
+            window.copyGeneratedSerial = function () {
+                const serial = document.getElementById("kg-generated-serial").textContent;
+                const temp = document.createElement("textarea");
+                temp.value = serial;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand("copy");
+                document.body.removeChild(temp);
+                toast("Serial copiado: " + serial);
+            };
+
+            // 3. Plazas Mayoristas de Venezuela (Incluyendo Cuencas Lecheras)
+            const CITIES_VE = [
+                "Mérida - Cuenca Andina / Soto Rosa",
+                "El Vigía - Zona Sur del Lago",
+                "Caracas - Mercado de Coche",
+                "Barquisimeto - Mercabar",
+                "San Cristóbal - Táriba",
+                "Valencia - Tocuyito",
+                "Maracaibo - Cuenca Zulia",
+                "Acarigua - Portuguesa / Llanos"
+            ];
+
+            const RUBROS_LIST = [
+                "Leche Cruda Caliente (Puerta Corral) (L)",
+                "Leche Cruda Fría (Receptoría) (L)",
+                "Queso Blanco Duro Llanero (kg)",
+                "Queso Blanco Fresco / Paisa (kg)",
+                "Novillo en Pie (kg)",
+                "Carne Bovina en Canal (kg)",
+                "Papa Granola/Blanca (kg)",
+                "Zanahoria (kg)",
+                "Tomate Perita (kg)",
+                "Plátano Hartón (kg)",
+                "Maíz Blanco (kg)"
+            ];
+
+            const DEFAULT_STATE = {
+                bcvRate: 949.22,
+                usdtRate: 1113.50,
+                activeScreen: "dashboard",
+                selectedCity: "Mérida - Cuenca Andina / Soto Rosa",
+                marketCityFilter: "ALL",
+                marketCatFilter: "ALL",
+                guideCounter: 201,
+                agroLots: [
+                    { id: 1, name: "Hato La Esperanza - Ordeño", scale: "Mediana", rubro: "Leche Cruda Fría (Receptoría) (L)", size: "55 Vacas (42 ordeño)", yieldQty: 12000, costUsd: 4200.00, progress: 88, notes: "Tanque frío activo • Entrega receptoría cada 48h" },
+                    { id: 2, name: "Finca El Páramo - Leche Corral", scale: "Pequeña", rubro: "Leche Cruda Caliente (Puerta Corral) (L)", size: "18 Vacas", yieldQty: 4500, costUsd: 1650.00, progress: 80, notes: "Ordeño manual mañana • Venta directa quesera local" },
+                    { id: 3, name: "Ceba Corral Norte - Novillos", scale: "Mediana", rubro: "Novillo en Pie (kg)", size: "30 Novillos (460kg)", yieldQty: 13800, costUsd: 18500.00, progress: 74, notes: "Ganancia diaria 850g • Listos próxima romana" },
+                    { id: 4, name: "Lote Alto - Papa Granola", scale: "Pequeña", rubro: "Papa Granola/Blanca (kg)", size: "2.5 ha", yieldQty: 28000, costUsd: 9800.00, progress: 82, notes: "Tuberización final • Cosecha est. 15 días" }
+                ],
+                livestockPrices: [
+                    { id: 1, category: "Novillo Gordo (+440 kg)", liveUsd: 2.15, carcassUsd: 3.95, yieldPct: 54 },
+                    { id: 2, category: "Toro / Maute de Ceba", liveUsd: 2.05, carcassUsd: 3.80, yieldPct: 53 },
+                    { id: 3, category: "Vaca de Descarte", liveUsd: 1.65, carcassUsd: 3.20, yieldPct: 49 },
+                    { id: 4, category: "Cerdo en Pie / Canal", liveUsd: 2.45, carcassUsd: 3.35, yieldPct: 73 }
+                ],
+                sanitaryRecords: [
+                    { id: 1, lot: "Hato La Esperanza (42 vacas)", type: "Vacunación", product: "Fiebre Aftosa + Rabia Bovina", withdrawalDays: 0, nextDate: "2027-05-15" },
+                    { id: 2, lot: "Lote Ordeño #3 (3 vacas)", type: "Antibiótico (Retiro)", product: "Oxitetraciclina L.A.", withdrawalDays: 5, nextDate: "2027-01-02" },
+                    { id: 3, lot: "Ceba Corral Norte (30 novillos)", type: "Desparasitación", product: "Doramectina 1% + Complejo B", withdrawalDays: 28, nextDate: "2027-03-10" }
+                ],
+                agroStores: [
+                    { id: 1, name: "Agropecuaria Lagunillas C.A.", zone: "Lagunillas, Mun. Sucre (Mérida)", phone: "0414-7194885", specialty: "Alimentos balanceados, sales minerales e insumos" },
+                    { id: 2, name: "Agropecuaria Mérida", zone: "Av. 2 Lora, Mérida", phone: "0414-9782334", specialty: "Semillas hortícolas, fertilizantes y veterinaria" },
+                    { id: 3, name: "Agrodanca El Vigía", zone: "Zona Industrial El Vigía, Parcela A-1", phone: "0414-7581909", specialty: "Biológicos, cadena de frío, antiparasitarios y ferretería" },
+                    { id: 4, name: "Agroinsumos Eje Ejido - Campo Elías", zone: "Av. Bolívar, Ejido (Mérida)", phone: "0274-2214590", specialty: "Agroquímicos, riego por aspersión y herramientas" }
+                ],
+                agroSupplies: [
+                    { id: 1, name: "Alimento Concentrado Lechero 40kg", qty: 22, costUsd: 27.50 },
+                    { id: 2, name: "Sal Mineralizada Ganado Lechero 25kg", qty: 14, costUsd: 18.00 },
+                    { id: 3, name: "Fertilizante NPK 15-15-15 (Saco 50kg)", qty: 20, costUsd: 39.00 },
+                    { id: 4, name: "Doramectina 1% Veterinaria 500ml", qty: 4, costUsd: 22.00 }
+                ],
+                markets: [
+                    // Mérida - Cuenca Andina / Soto Rosa
+                    { city: "Mérida - Cuenca Andina / Soto Rosa", cat: "LACTEO", rubro: "Leche Cruda Caliente (Puerta Corral) (L)", priceUsd: 0.68, change: "+1.5%" },
+                    { city: "Mérida - Cuenca Andina / Soto Rosa", cat: "LACTEO", rubro: "Leche Cruda Fría (Receptoría) (L)", priceUsd: 0.72, change: "+2.1%" },
+                    { city: "Mérida - Cuenca Andina / Soto Rosa", cat: "LACTEO", rubro: "Queso Blanco Duro Llanero (kg)", priceUsd: 5.35, change: "+1.8%" },
+                    { city: "Mérida - Cuenca Andina / Soto Rosa", cat: "LACTEO", rubro: "Queso Blanco Fresco / Paisa (kg)", priceUsd: 4.95, change: "+1.2%" },
+                    { city: "Mérida - Cuenca Andina / Soto Rosa", cat: "CARNICO", rubro: "Novillo en Pie (kg)", priceUsd: 2.15, change: "+1.9%" },
+                    { city: "Mérida - Cuenca Andina / Soto Rosa", cat: "CARNICO", rubro: "Carne Bovina en Canal (kg)", priceUsd: 3.95, change: "+2.1%" },
+                    { city: "Mérida - Cuenca Andina / Soto Rosa", cat: "AGRICOLA", rubro: "Papa Granola/Blanca (kg)", priceUsd: 0.85, change: "+2.4%" },
+                    { city: "Mérida - Cuenca Andina / Soto Rosa", cat: "AGRICOLA", rubro: "Zanahoria (kg)", priceUsd: 0.65, change: "+1.5%" },
+
+                    // El Vigía - Zona Sur del Lago
+                    { city: "El Vigía - Zona Sur del Lago", cat: "LACTEO", rubro: "Leche Cruda Caliente (Puerta Corral) (L)", priceUsd: 0.70, change: "+2.2%" },
+                    { city: "El Vigía - Zona Sur del Lago", cat: "LACTEO", rubro: "Leche Cruda Fría (Receptoría) (L)", priceUsd: 0.74, change: "+2.5%" },
+                    { city: "El Vigía - Zona Sur del Lago", cat: "LACTEO", rubro: "Queso Blanco Duro Llanero (kg)", priceUsd: 5.20, change: "+1.6%" },
+                    { city: "El Vigía - Zona Sur del Lago", cat: "CARNICO", rubro: "Novillo en Pie (kg)", priceUsd: 2.18, change: "+2.2%" },
+                    { city: "El Vigía - Zona Sur del Lago", cat: "CARNICO", rubro: "Carne Bovina en Canal (kg)", priceUsd: 3.98, change: "+2.0%" },
+                    { city: "El Vigía - Zona Sur del Lago", cat: "AGRICOLA", rubro: "Plátano Hartón (kg)", priceUsd: 0.65, change: "+2.5%" },
+
+                    // Caracas - Mercado de Coche
+                    { city: "Caracas - Mercado de Coche", cat: "LACTEO", rubro: "Leche Cruda Fría (Receptoría) (L)", priceUsd: 0.76, change: "+3.0%" },
+                    { city: "Caracas - Mercado de Coche", cat: "LACTEO", rubro: "Queso Blanco Duro Llanero (kg)", priceUsd: 5.85, change: "+2.4%" },
+                    { city: "Caracas - Mercado de Coche", cat: "LACTEO", rubro: "Queso Blanco Fresco / Paisa (kg)", priceUsd: 5.45, change: "+1.9%" },
+                    { city: "Caracas - Mercado de Coche", cat: "CARNICO", rubro: "Carne Bovina en Canal (kg)", priceUsd: 4.35, change: "+2.5%" },
+                    { city: "Caracas - Mercado de Coche", cat: "AGRICOLA", rubro: "Papa Granola/Blanca (kg)", priceUsd: 1.18, change: "+3.5%" },
+                    { city: "Caracas - Mercado de Coche", cat: "AGRICOLA", rubro: "Tomate Perita (kg)", priceUsd: 1.32, change: "+4.8%" },
+
+                    // Barquisimeto - Mercabar
+                    { city: "Barquisimeto - Mercabar", cat: "LACTEO", rubro: "Leche Cruda Caliente (Puerta Corral) (L)", priceUsd: 0.69, change: "+1.4%" },
+                    { city: "Barquisimeto - Mercabar", cat: "LACTEO", rubro: "Leche Cruda Fría (Receptoría) (L)", priceUsd: 0.73, change: "+1.8%" },
+                    { city: "Barquisimeto - Mercabar", cat: "LACTEO", rubro: "Queso Blanco Duro Llanero (kg)", priceUsd: 5.40, change: "+1.5%" },
+                    { city: "Barquisimeto - Mercabar", cat: "CARNICO", rubro: "Novillo en Pie (kg)", priceUsd: 2.20, change: "+1.4%" },
+                    { city: "Barquisimeto - Mercabar", cat: "AGRICOLA", rubro: "Papa Granola/Blanca (kg)", priceUsd: 0.96, change: "+1.1%" },
+
+                    // San Cristóbal - Táriba
+                    { city: "San Cristóbal - Táriba", cat: "LACTEO", rubro: "Leche Cruda Caliente (Puerta Corral) (L)", priceUsd: 0.68, change: "+1.2%" },
+                    { city: "San Cristóbal - Táriba", cat: "LACTEO", rubro: "Leche Cruda Fría (Receptoría) (L)", priceUsd: 0.71, change: "+1.6%" },
+                    { city: "San Cristóbal - Táriba", cat: "LACTEO", rubro: "Queso Blanco Duro Llanero (kg)", priceUsd: 5.30, change: "+1.4%" },
+                    { city: "San Cristóbal - Táriba", cat: "CARNICO", rubro: "Novillo en Pie (kg)", priceUsd: 2.16, change: "+1.3%" },
+                    { city: "San Cristóbal - Táriba", cat: "AGRICOLA", rubro: "Papa Granola/Blanca (kg)", priceUsd: 0.88, change: "+1.5%" },
+
+                    // Valencia - Tocuyito
+                    { city: "Valencia - Tocuyito", cat: "LACTEO", rubro: "Leche Cruda Fría (Receptoría) (L)", priceUsd: 0.75, change: "+2.0%" },
+                    { city: "Valencia - Tocuyito", cat: "LACTEO", rubro: "Queso Blanco Duro Llanero (kg)", priceUsd: 5.60, change: "+1.8%" },
+                    { city: "Valencia - Tocuyito", cat: "CARNICO", rubro: "Carne Bovina en Canal (kg)", priceUsd: 4.15, change: "+1.7%" },
+                    { city: "Valencia - Tocuyito", cat: "AGRICOLA", rubro: "Papa Granola/Blanca (kg)", priceUsd: 1.08, change: "+1.9%" },
+
+                    // Maracaibo - Cuenca Zulia
+                    { city: "Maracaibo - Cuenca Zulia", cat: "LACTEO", rubro: "Leche Cruda Caliente (Puerta Corral) (L)", priceUsd: 0.70, change: "+1.9%" },
+                    { city: "Maracaibo - Cuenca Zulia", cat: "LACTEO", rubro: "Leche Cruda Fría (Receptoría) (L)", priceUsd: 0.74, change: "+2.3%" },
+                    { city: "Maracaibo - Cuenca Zulia", cat: "LACTEO", rubro: "Queso Blanco Duro Llanero (kg)", priceUsd: 5.25, change: "+1.5%" },
+                    { city: "Maracaibo - Cuenca Zulia", cat: "AGRICOLA", rubro: "Plátano Hartón (kg)", priceUsd: 0.72, change: "-2.0%" },
+
+                    // Acarigua - Portuguesa / Llanos
+                    { city: "Acarigua - Portuguesa / Llanos", cat: "LACTEO", rubro: "Leche Cruda Caliente (Puerta Corral) (L)", priceUsd: 0.67, change: "+1.5%" },
+                    { city: "Acarigua - Portuguesa / Llanos", cat: "LACTEO", rubro: "Leche Cruda Fría (Receptoría) (L)", priceUsd: 0.71, change: "+1.8%" },
+                    { city: "Acarigua - Portuguesa / Llanos", cat: "LACTEO", rubro: "Queso Blanco Duro Llanero (kg)", priceUsd: 5.15, change: "+1.2%" },
+                    { city: "Acarigua - Portuguesa / Llanos", cat: "AGRICOLA", rubro: "Maíz Blanco (kg)", priceUsd: 0.54, change: "+2.1%" }
+                ]
+            };
+
+            let db = JSON.parse(localStorage.getItem("agrogestion_ve_fincas_v3")) || JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+            function persist() {
+                localStorage.setItem("agrogestion_ve_fincas_v3", JSON.stringify(db));
+            }
+
+            // =================================================================
+            // UTILIDADES DE CONVERSIÓN CAMBIARIA (USD, BS BCV Y BS USDT)
+            // =================================================================
+            function usd(val) {
+                return "$ " + Number(val || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+            function bsBcv(valUsd) {
+                return "Bs. " + (Number(valUsd || 0) * Number(db.bcvRate || 1)).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+            function bsUsdt(valUsd) {
+                return "Bs. " + (Number(valUsd || 0) * Number(db.usdtRate || 1)).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+
+            window.updateRates = function (type, val) {
+                const num = parseFloat(val);
+                if (isNaN(num) || num <= 0) return;
+                if (type === "bcv") db.bcvRate = num;
+                if (type === "usdt") db.usdtRate = num;
+                persist();
+                renderAll();
+                toast(`Tasa ${type.toUpperCase()} actualizada a Bs. ${num.toFixed(2)}`);
+            };
+
+            window.changeCity = function (city) {
+                db.selectedCity = city;
+                persist();
+                renderAll();
+                toast(`Plaza de referencia: ${city}`);
+            };
+
+            function getMarketPrice(city, rubro) {
+                const exact = db.markets.find(m => m.city === city && m.rubro === rubro);
+                if (exact) return exact.priceUsd;
+                const list = db.markets.filter(m => m.rubro === rubro);
+                return list.length ? list.reduce((a, b) => a + b.priceUsd, 0) / list.length : 0.70;
+            }
+
+            function toast(msg) {
+                const bar = document.getElementById("snackbar");
+                document.getElementById("snackbar-text").textContent = msg;
+                bar.classList.remove("hidden");
+                setTimeout(() => bar.classList.add("hidden"), 2800);
+            }
+
+            window.openModal = function (id) { document.getElementById(id).classList.remove("hidden"); };
+            window.closeModal = function (id) { document.getElementById(id).classList.add("hidden"); };
+
+            // =================================================================
+            // NAVEGACIÓN INFERIOR ANDROID (EXCLUSIVA FINCAS)
+            // =================================================================
+            window.switchScreen = function (screen) {
+                db.activeScreen = screen;
+                persist();
+
+                document.querySelectorAll(".app-screen").forEach(s => s.classList.add("hidden"));
+                document.getElementById(`screen-${screen}`).classList.remove("hidden");
+
+                document.querySelectorAll(".bottom-nav-btn").forEach(btn => {
+                    btn.classList.remove("text-emerald-700");
+                    btn.classList.add("text-stone-400");
+                });
+                const currentNav = document.getElementById(`nav-btn-${screen}`);
+                if (currentNav) {
+                    currentNav.classList.remove("text-stone-400");
+                    currentNav.classList.add("text-emerald-700");
+                }
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            };
+
+            // =================================================================
+            // RENDERIZADO DE MÓDULOS DE FINCA
+            // =================================================================
+            function renderTicker() {
+                const items = db.markets.filter(m => m.city === db.selectedCity);
+                const list = items.length ? items : db.markets.slice(0, 5);
+                document.getElementById("mobile-ticker").innerHTML = `
+                    <span class="font-extrabold text-amber-400">${db.selectedCity.split(" ")[0]}:</span>
+                    ` + list.map(m => `
+                        <span>${m.rubro.split(" (")[0]} <strong class="text-white">${usd(m.priceUsd)}</strong> <span class="text-emerald-300">(${bsBcv(m.priceUsd)})</span></span>
+                    `).join('<span class="text-amber-700">•</span>');
+            }
+
+            function renderDashboard() {
+                let totalRev = 0, totalCost = 0;
+                db.agroLots.forEach(l => {
+                    totalRev += l.yieldQty * getMarketPrice(db.selectedCity, l.rubro);
+                    totalCost += l.costUsd;
+                });
+                const netAgro = totalRev - totalCost;
+                const marginAgro = totalRev > 0 ? ((netAgro / totalRev) * 100).toFixed(1) : 0;
+                const milkColdPrice = getMarketPrice(db.selectedCity, "Leche Cruda Fría (Receptoría) (L)");
+
+                document.getElementById("dash-hero-card").innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-[11px] uppercase font-bold text-emerald-300">Utilidad Neta Proyectada (${db.selectedCity.split(" ")[0]})</span>
+                            <div class="text-2xl font-extrabold mt-0.5">${usd(netAgro)}</div>
+                            <div class="text-xs font-bold text-emerald-300 mt-0.5">BCV: ${bsBcv(netAgro)}</div>
+                            <div class="text-[11px] font-semibold text-amber-300">USDT P2P: ${bsUsdt(netAgro)}</div>
+                        </div>
+                        <div class="text-right">
+                            <span class="px-2.5 py-1 rounded-xl bg-white/15 text-[11px] font-bold block">${db.agroLots.length} Unidades</span>
+                            <span class="text-[10px] text-amber-300 font-bold block mt-1.5">Leche Fría: ${usd(milkColdPrice)}/L</span>
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById("dash-kpis-grid").innerHTML = `
+                    <div class="bg-white p-3.5 rounded-2xl border border-stone-200 shadow-sm">
+                        <span class="text-[11px] font-semibold text-stone-500">Valor Cosecha / Producción</span>
+                        <div class="text-base font-extrabold text-stone-900 mt-0.5">${usd(totalRev)}</div>
+                        <div class="text-[11px] font-bold text-emerald-700">${bsBcv(totalRev)}</div>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-2xl border border-stone-200 shadow-sm">
+                        <span class="text-[11px] font-semibold text-stone-500">Inversión Operativa</span>
+                        <div class="text-base font-extrabold text-stone-900 mt-0.5">${usd(totalCost)}</div>
+                        <div class="text-[11px] font-bold text-amber-700">USDT: ${bsUsdt(totalCost)}</div>
+                    </div>
+                `;
+
+                document.getElementById("dash-margin-pill").textContent = `Margen ${marginAgro}%`;
+                document.getElementById("dash-bars-container").innerHTML = db.agroLots.map(l => {
+                    const est = l.yieldQty * getMarketPrice(db.selectedCity, l.rubro);
+                    const net = est - l.costUsd;
+                    return `
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span class="truncate pr-2">${l.name}</span>
+                                <span class="text-emerald-700 shrink-0">${usd(net)}</span>
+                            </div>
+                            <div class="w-full bg-stone-100 h-2.5 rounded-full"><div class="bg-emerald-600 h-full rounded-full" style="width:${l.progress}%"></div></div>
+                        </div>
+                    `;
+                }).join("");
+
+                const withdrawals = db.sanitaryRecords.filter(s => s.withdrawalDays > 0);
+                document.getElementById("dash-alerts-list").innerHTML = withdrawals.map(w => `
+                    <div class="bg-rose-50 border border-rose-200 p-2.5 rounded-xl">
+                        <strong class="text-rose-800 block">⚠ Retiro Activo (${w.withdrawalDays} días): ${w.lot}</strong>
+                        <span class="text-stone-600">${w.product} · Liberación: ${w.nextDate}</span>
+                    </div>
+                `).join("") + db.agroLots.slice(0, 2).map(l => `
+                    <div class="bg-emerald-50/70 border border-emerald-200 p-2.5 rounded-xl">
+                        <strong class="text-stone-900 block">${l.name} (${l.progress}%)</strong>
+                        <span class="text-stone-600">${l.notes}</span>
+                    </div>
+                `).join("");
+            }
+
+            window.renderAgroLots = function () {
+                const scale = document.getElementById("agro-scale-filter").value;
+                const lots = scale === "ALL" ? db.agroLots : db.agroLots.filter(l => l.scale === scale);
+
+                document.getElementById("agro-lots-list").innerHTML = lots.map(l => {
+                    const mktPrice = getMarketPrice(db.selectedCity, l.rubro);
+                    const estRev = l.yieldQty * mktPrice;
+                    const profit = estRev - l.costUsd;
+
+                    return `
+                        <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200 space-y-3">
+                            <div class="flex justify-between items-start gap-2">
+                                <div>
+                                    <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase ${l.scale === "Pequeña" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"}">${l.scale}</span>
+                                    <h3 class="font-extrabold text-sm text-stone-900 mt-1">${l.name}</h3>
+                                    <p class="text-[11px] text-stone-500">${l.size} • ${l.rubro}</p>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-[10px] text-stone-400 block">Utilidad Est.</span>
+                                    <strong class="text-sm font-extrabold text-emerald-700">${usd(profit)}</strong>
+                                    <span class="text-[10px] font-bold text-stone-600 block">${bsBcv(profit)}</span>
+                                </div>
+                            </div>
+                            <p class="text-xs bg-stone-50 p-2 rounded-xl text-stone-600">${l.notes}</p>
+                            <div class="grid grid-cols-2 gap-2 text-xs">
+                                <div class="bg-stone-50 p-2 rounded-xl">
+                                    <span class="text-[10px] text-stone-400 block">Producción Est.</span>
+                                    <strong>${l.yieldQty.toLocaleString()} L/kg</strong>
+                                </div>
+                                <div class="bg-stone-50 p-2 rounded-xl">
+                                    <span class="text-[10px] text-stone-400 block">Ref. ${db.selectedCity.split(" ")[0]}</span>
+                                    <strong>${usd(mktPrice)} / und</strong>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[11px] font-bold mb-1"><span>Avance</span><span>${l.progress}%</span></div>
+                                <div class="w-full bg-stone-200 h-2 rounded-full overflow-hidden"><div class="bg-emerald-600 h-full rounded-full" style="width:${l.progress}%"></div></div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 pt-1">
+                                <button onclick="advanceAgroProgress(${l.id})" class="touch-target bg-stone-100 active:bg-stone-200 text-stone-800 font-bold text-xs rounded-xl">+10% Ciclo</button>
+                                <button onclick="openDispatchModal(${l.id})" class="touch-target bg-emerald-600 active:bg-emerald-700 text-white font-bold text-xs rounded-xl">Despachar / Guía</button>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            };
+
+            // =================================================================
+            // SECCIÓN PECUARIA: LECHE CRUDA (CALIENTE/FRÍA) + CARNE PIE/CANAL
+            // =================================================================
+            function renderDairyAndLivestock() {
+                document.getElementById("dairy-city-badge").textContent = db.selectedCity;
+
+                const pCaliente = getMarketPrice(db.selectedCity, "Leche Cruda Caliente (Puerta Corral) (L)");
+                const pFria = getMarketPrice(db.selectedCity, "Leche Cruda Fría (Receptoría) (L)");
+                const pQueso = getMarketPrice(db.selectedCity, "Queso Blanco Duro Llanero (kg)");
+
+                document.getElementById("dairy-plaza-cards").innerHTML = `
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-2.5">
+                        <span class="text-[10px] font-bold text-amber-800 block">Leche Caliente (Corral)</span>
+                        <strong class="text-sm font-extrabold text-stone-900 block">${usd(pCaliente)} / L</strong>
+                        <span class="text-[10px] font-bold text-emerald-700 block">BCV: ${bsBcv(pCaliente)}</span>
+                        <span class="text-[10px] font-semibold text-amber-700 block">USDT: ${bsUsdt(pCaliente)}</span>
+                    </div>
+                    <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-2.5">
+                        <span class="text-[10px] font-bold text-blue-800 block">Leche Fría (Receptoría)</span>
+                        <strong class="text-sm font-extrabold text-stone-900 block">${usd(pFria)} / L</strong>
+                        <span class="text-[10px] font-bold text-emerald-700 block">BCV: ${bsBcv(pFria)}</span>
+                        <span class="text-[10px] font-semibold text-amber-700 block">USDT: ${bsUsdt(pFria)}</span>
+                    </div>
+                    <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-2.5">
+                        <span class="text-[10px] font-bold text-emerald-800 block">Queso Duro Mayor</span>
+                        <strong class="text-sm font-extrabold text-stone-900 block">${usd(pQueso)} / kg</strong>
+                        <span class="text-[10px] font-bold text-emerald-700 block">BCV: ${bsBcv(pQueso)}</span>
+                        <span class="text-[10px] font-semibold text-amber-700 block">USDT: ${bsUsdt(pQueso)}</span>
+                    </div>
+                `;
+
+                calcDairyProduction();
+
+                document.getElementById("livestock-prices-cards").innerHTML = db.livestockPrices.map(item => `
+                    <div class="bg-stone-50 border border-stone-200 rounded-2xl p-3 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <strong class="text-xs sm:text-sm text-stone-900">${item.category}</strong>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Rend. ${item.yieldPct}%</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <div class="bg-white p-2 rounded-xl border border-stone-200/80">
+                                <span class="text-[10px] text-stone-400 block">En Pie ($/kg)</span>
+                                <strong class="text-sm font-extrabold text-stone-900">${usd(item.liveUsd)}</strong>
+                                <span class="text-[10px] font-bold text-emerald-700 block">BCV: ${bsBcv(item.liveUsd)}</span>
+                                <span class="text-[10px] font-semibold text-amber-600 block">USDT: ${bsUsdt(item.liveUsd)}</span>
+                            </div>
+                            <div class="bg-white p-2 rounded-xl border border-stone-200/80">
+                                <span class="text-[10px] text-stone-400 block">En Canal ($/kg)</span>
+                                <strong class="text-sm font-extrabold text-blue-700">${usd(item.carcassUsd)}</strong>
+                                <span class="text-[10px] font-bold text-emerald-700 block">BCV: ${bsBcv(item.carcassUsd)}</span>
+                                <span class="text-[10px] font-semibold text-amber-600 block">USDT: ${bsUsdt(item.carcassUsd)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join("");
+
+                calcMeatYield();
+            }
+
+            window.calcDairyProduction = function () {
+                const litersDay = parseFloat(document.getElementById("calc-milk-liters").value) || 0;
+                const milkType = document.getElementById("calc-milk-type").value;
+                const cheeseRatio = parseFloat(document.getElementById("calc-milk-cheese-ratio").value) || 8.2;
+
+                const pricePerL = milkType === "caliente"
+                    ? getMarketPrice(db.selectedCity, "Leche Cruda Caliente (Puerta Corral) (L)")
+                    : getMarketPrice(db.selectedCity, "Leche Cruda Fría (Receptoría) (L)");
+
+                const cheesePrice = getMarketPrice(db.selectedCity, "Queso Blanco Duro Llanero (kg)");
+
+                const dailyUsd = litersDay * pricePerL;
+                const monthlyUsd = dailyUsd * 30;
+                const dailyCheeseKg = cheeseRatio > 0 ? (litersDay / cheeseRatio) : 0;
+                const dailyCheeseUsd = dailyCheeseKg * cheesePrice;
+
+                document.getElementById("calc-dairy-result").innerHTML = `
+                    <div class="bg-stone-800 p-2.5 rounded-xl">
+                        <span class="text-[10px] text-stone-400 block">Venta Leche (Día / Mes 30d)</span>
+                        <strong class="text-sm text-white block">${usd(dailyUsd)} / día</strong>
+                        <strong class="text-xs text-amber-400 block">${usd(monthlyUsd)} / mes</strong>
+                        <span class="text-[10px] text-emerald-400 block">Mes BCV: ${bsBcv(monthlyUsd)}</span>
+                    </div>
+                    <div class="bg-stone-800 p-2.5 rounded-xl">
+                        <span class="text-[10px] text-stone-400 block">Equiv. Queso (${dailyCheeseKg.toFixed(1)} kg/día)</span>
+                        <strong class="text-sm text-emerald-400 block">${usd(dailyCheeseUsd)} / día</strong>
+                        <strong class="text-xs text-amber-400 block">${usd(dailyCheeseUsd * 30)} / mes</strong>
+                        <span class="text-[10px] text-stone-300 block">Ref: ${usd(cheesePrice)}/kg</span>
+                    </div>
+                `;
+            };
+
+            window.calcMeatYield = function () {
+                const catId = parseInt(document.getElementById("calc-meat-cat").value) || db.livestockPrices[0].id;
+                const item = db.livestockPrices.find(x => x.id === catId) || db.livestockPrices[0];
+                const liveKg = parseFloat(document.getElementById("calc-live-weight").value) || 0;
+                const yieldPct = parseFloat(document.getElementById("calc-yield-pct").value) || item.yieldPct;
+
+                const carcassKg = liveKg * (yieldPct / 100);
+                const valLiveUsd = liveKg * item.liveUsd;
+                const valCarcassUsd = carcassKg * item.carcassUsd;
+
+                document.getElementById("calc-meat-result").innerHTML = `
+                    <div class="bg-emerald-900/90 p-2.5 rounded-xl">
+                        <span class="text-[10px] text-emerald-300 block">Venta en Pie (${liveKg} kg)</span>
+                        <strong class="text-sm text-white block">${usd(valLiveUsd)}</strong>
+                        <span class="text-[10px] text-amber-300">${bsBcv(valLiveUsd)}</span>
+                    </div>
+                    <div class="bg-emerald-900/90 p-2.5 rounded-xl">
+                        <span class="text-[10px] text-emerald-300 block">Venta en Canal (${carcassKg.toFixed(1)} kg)</span>
+                        <strong class="text-sm text-amber-400 block">${usd(valCarcassUsd)}</strong>
+                        <span class="text-[10px] text-emerald-200">${bsBcv(valCarcassUsd)}</span>
+                    </div>
+                `;
+            };
+
+            window.loadSelectedLivestockPrice = function () {
+                const id = parseInt(document.getElementById("ls-cat-select").value);
+                const item = db.livestockPrices.find(x => x.id === id);
+                if (item) {
+                    document.getElementById("ls-live-input").value = item.liveUsd.toFixed(2);
+                    document.getElementById("ls-carcass-input").value = item.carcassUsd.toFixed(2);
+                }
+            };
+
+            window.saveLivestockPrice = function (e) {
+                e.preventDefault();
+                const id = parseInt(document.getElementById("ls-cat-select").value);
+                const item = db.livestockPrices.find(x => x.id === id);
+                if (item) {
+                    item.liveUsd = parseFloat(document.getElementById("ls-live-input").value);
+                    item.carcassUsd = parseFloat(document.getElementById("ls-carcass-input").value);
+                }
+                persist();
+                closeModal("modal-livestock-price");
+                renderDairyAndLivestock();
+                toast("Cotización pecuaria actualizada");
+            };
+
+            // =================================================================
+            // SANIDAD, INSUMOS Y TIENDAS AGRO
+            // =================================================================
+            function renderSanitaryAndSupplies() {
+                document.getElementById("sanitary-records-list").innerHTML = db.sanitaryRecords.map(s => {
+                    const isWithdrawal = s.withdrawalDays > 0;
+                    return `
+                        <div class="bg-white p-3.5 rounded-2xl border ${isWithdrawal ? "border-rose-300 bg-rose-50/40" : "border-stone-200"} shadow-sm space-y-1">
+                            <div class="flex justify-between items-center">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${isWithdrawal ? "bg-rose-100 text-rose-800" : "bg-emerald-100 text-emerald-800"}">${s.type}</span>
+                                <span class="text-[11px] font-bold text-stone-500">Próx: ${s.nextDate}</span>
+                            </div>
+                            <strong class="text-xs sm:text-sm text-stone-900 block">${s.lot}</strong>
+                            <p class="text-xs text-stone-600">Tratamiento: <strong>${s.product}</strong></p>
+                            ${isWithdrawal ? `<p class="text-[11px] font-extrabold text-rose-700">⚠ Carencia / Retiro: ${s.withdrawalDays} días sin ordeño comercial ni beneficio</p>` : ""}
+                        </div>
+                    `;
+                }).join("");
+
+                document.getElementById("inventory-cards-list").innerHTML = db.agroSupplies.map(s => `
+                    <div class="bg-stone-50 p-3 rounded-xl border border-stone-200 flex items-center justify-between gap-2">
+                        <div>
+                            <strong class="text-xs text-stone-900 block">${s.name}</strong>
+                            <span class="text-[11px] font-bold text-emerald-700">Unit: ${usd(s.costUsd)} (${bsBcv(s.costUsd)})</span>
+                            <span class="text-[10px] block text-stone-500">Disponible: <strong>${s.qty} unds</strong></span>
+                        </div>
+                        <button onclick="openImputeModal()" class="touch-target px-3 bg-amber-100 text-amber-900 font-extrabold text-xs rounded-xl">Usar</button>
+                    </div>
+                `).join("");
+            }
+
+            window.saveSanitaryEvent = function (e) {
+                e.preventDefault();
+                const wDays = parseInt(document.getElementById("san-withdrawal").value) || 0;
+                db.sanitaryRecords.unshift({
+                    id: Date.now(),
+                    lot: document.getElementById("san-lot").value,
+                    type: document.getElementById("san-type").value,
+                    product: document.getElementById("san-product").value,
+                    withdrawalDays: wDays,
+                    nextDate: document.getElementById("san-next-date").value
+                });
+                persist();
+                closeModal("modal-sanitary");
+                e.target.reset();
+                renderAll();
+                toast("Registro sanitario guardado");
+            };
+
+            window.saveNewAgroLot = function (e) {
+                e.preventDefault();
+                db.agroLots.unshift({
+                    id: Date.now(),
+                    name: document.getElementById("new-lot-name").value,
+                    scale: document.getElementById("new-lot-scale").value,
+                    rubro: document.getElementById("new-lot-rubro").value,
+                    size: document.getElementById("new-lot-size").value,
+                    yieldQty: parseFloat(document.getElementById("new-lot-yield").value),
+                    costUsd: parseFloat(document.getElementById("new-lot-cost").value),
+                    progress: parseInt(document.getElementById("new-lot-progress").value),
+                    notes: document.getElementById("new-lot-notes").value
+                });
+                persist();
+                closeModal("modal-agro-lot");
+                e.target.reset();
+                renderAll();
+                toast("Unidad productiva registrada");
+            };
+
+            window.advanceAgroProgress = function (id) {
+                const lot = db.agroLots.find(l => l.id === id);
+                if (lot) { lot.progress = Math.min(100, lot.progress + 10); persist(); renderAll(); toast(`Avance al ${lot.progress}%`); }
+            };
+
+            window.saveNewAgroSupply = function (e) {
+                e.preventDefault();
+                db.agroSupplies.unshift({
+                    id: Date.now(),
+                    name: document.getElementById("new-sup-name").value,
+                    qty: parseInt(document.getElementById("new-sup-qty").value),
+                    costUsd: parseFloat(document.getElementById("new-sup-cost").value)
+                });
+                persist();
+                closeModal("modal-agro-supply");
+                e.target.reset();
+                renderAll();
+                toast("Insumo registrado");
+            };
+
+            window.openImputeModal = function () {
+                document.getElementById("imp-sup-select").innerHTML = db.agroSupplies.map(s => `<option value="${s.id}">${s.name} (Disp: ${s.qty})</option>`).join("");
+                document.getElementById("imp-lot-select").innerHTML = db.agroLots.map(l => `<option value="${l.id}">${l.name}</option>`).join("");
+                openModal("modal-impute-supply");
+            };
+
+            window.executeImputeSupply = function (e) {
+                e.preventDefault();
+                const sup = db.agroSupplies.find(s => s.id === parseInt(document.getElementById("imp-sup-select").value));
+                const lot = db.agroLots.find(l => l.id === parseInt(document.getElementById("imp-lot-select").value));
+                const qty = parseInt(document.getElementById("imp-qty").value);
+                if (!sup || !lot || qty > sup.qty) return toast("Stock insuficiente");
+                const addedCost = qty * sup.costUsd;
+                sup.qty -= qty;
+                lot.costUsd += addedCost;
+                persist();
+                closeModal("modal-impute-supply");
+                renderAll();
+                toast(`Imputados ${usd(addedCost)} a ${lot.name}`);
+            };
+
+            window.openDispatchModal = function (lotId) {
+                const lot = db.agroLots.find(l => l.id === lotId);
+                if (!lot) return;
+                const ref = getMarketPrice(db.selectedCity, lot.rubro);
+                document.getElementById("disp-lot-id").value = lot.id;
+                document.getElementById("disp-lot-title").textContent = `${lot.name} (Disp. Est: ${lot.yieldQty} L/kg)`;
+                document.getElementById("disp-qty").value = Math.min(500, lot.yieldQty);
+                document.getElementById("disp-price").value = ref.toFixed(2);
+                openModal("modal-agro-dispatch");
+            };
+
+            window.executeAgroDispatch = function (e) {
+                e.preventDefault();
+                const lot = db.agroLots.find(l => l.id === parseInt(document.getElementById("disp-lot-id").value));
+                const buyer = document.getElementById("disp-buyer").value;
+                const qty = parseFloat(document.getElementById("disp-qty").value);
+                const price = parseFloat(document.getElementById("disp-price").value);
+                const total = qty * price;
+                if (lot) lot.yieldQty = Math.max(0, lot.yieldQty - qty);
+
+                const num = String(db.guideCounter++).padStart(4, "0");
+                const today = new Date().toISOString().split("T")[0];
+
+                document.getElementById("receipt-body").innerHTML = `
+                    <div class="text-center border-b border-dashed border-stone-300 pb-2">
+                        <strong class="text-sm uppercase block text-emerald-800">AgroGestión VE • Guía Rural</strong>
+                        <span class="text-[10px] text-stone-400 block">Software Autorizado · Jhan Cerrada</span>
+                        <span>Guía N° ${num} • Fecha: ${today}</span>
+                    </div>
+                    <div><strong>Comprador / Receptoría:</strong> ${buyer}</div>
+                    <div><strong>Origen:</strong> ${lot ? lot.name : "Finca"}</div>
+                    <div><strong>Tasa BCV:</strong> Bs. ${db.bcvRate.toFixed(2)} | <strong>USDT:</strong> Bs. ${db.usdtRate.toFixed(2)}</div>
+                    <div class="border-y border-dashed border-stone-300 py-2 flex justify-between font-bold">
+                        <span>${qty} L/kg x ${usd(price)}</span><span>${usd(total)}</span>
+                    </div>
+                    <div class="flex justify-between font-extrabold text-sm"><span>TOTAL USD:</span><span>${usd(total)}</span></div>
+                    <div class="flex justify-between font-extrabold text-sm text-emerald-700"><span>TOTAL BS (BCV):</span><span>${bsBcv(total)}</span></div>
+                `;
+                persist();
+                closeModal("modal-agro-dispatch");
+                renderAll();
+                openModal("modal-receipt");
+            };
+
+            // =================================================================
+            // MERCADOS ABIERTOS (CON LECHE Y QUESO POR CIUDAD) Y TIENDAS AGRO
+            // =================================================================
+            function renderMarketsAndStores() {
+                const pills = document.getElementById("market-city-pills");
+                const allCities = ["ALL", ...CITIES_VE];
+                pills.innerHTML = allCities.map(c => {
+                    const active = db.marketCityFilter === c;
+                    const label = c === "ALL" ? "Todas las Plazas" : c.split(" - ")[0];
+                    return `<button onclick="setMarketFilter('${c}')" class="px-3 py-2 rounded-xl text-xs font-bold shrink-0 ${active ? "bg-stone-900 text-white" : "bg-stone-100 text-stone-600"}">${label}</button>`;
+                }).join("");
+
+                let list = db.marketCityFilter === "ALL" ? db.markets : db.markets.filter(m => m.city === db.marketCityFilter);
+                if (db.marketCatFilter && db.marketCatFilter !== "ALL") {
+                    list = list.filter(m => m.cat === db.marketCatFilter);
+                }
+
+                document.getElementById("markets-cards-list").innerHTML = list.map(m => {
+                    const catBadge = m.cat === "LACTEO" ? "bg-blue-100 text-blue-800" : (m.cat === "CARNICO" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800");
+                    return `
+                        <div class="bg-white p-3.5 rounded-2xl border border-stone-200 shadow-sm flex items-center justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-1.5 mb-0.5">
+                                    <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold ${catBadge}">${m.cat || "AGRO"}</span>
+                                    <span class="text-[10px] font-bold text-stone-400 uppercase">${m.city}</span>
+                                </div>
+                                <strong class="text-xs sm:text-sm text-stone-900">${m.rubro}</strong>
+                                <span class="ml-1.5 text-[10px] font-extrabold ${m.change.startsWith("+") ? "text-emerald-600" : "text-rose-600"}">${m.change}</span>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <strong class="text-sm font-extrabold text-stone-900 block">${usd(m.priceUsd)}</strong>
+                                <span class="text-[11px] font-bold text-emerald-700 block">BCV: ${bsBcv(m.priceUsd)}</span>
+                                <span class="text-[10px] font-semibold text-amber-600 block">USDT: ${bsUsdt(m.priceUsd)}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+
+                document.getElementById("agro-stores-list").innerHTML = db.agroStores.map(st => `
+                    <div class="bg-stone-50 p-3 rounded-xl border border-stone-200/80 text-xs space-y-1">
+                        <div class="flex justify-between items-start gap-2">
+                            <strong class="text-stone-900 text-sm">${st.name}</strong>
+                            <a href="tel:${st.phone.replace(/[^0-9+]/g, "")}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[11px] shrink-0">Llamar</a>
+                        </div>
+                        <span class="text-emerald-800 font-semibold block">📍 ${st.zone} • 📞 ${st.phone}</span>
+                        <p class="text-stone-600">${st.specialty}</p>
+                    </div>
+                `).join("");
+            }
+
+            window.setMarketFilter = function (city) {
+                db.marketCityFilter = city;
+                renderMarketsAndStores();
+            };
+
+            window.setMarketCatFilter = function (cat) {
+                db.marketCatFilter = cat;
+                document.querySelectorAll(".mcat-btn").forEach(btn => {
+                    btn.className = "mcat-btn py-1.5 rounded-lg text-[11px] font-extrabold bg-stone-100 text-stone-700";
+                });
+                const activeBtn = document.getElementById(`mcat-${cat}`);
+                if (activeBtn) activeBtn.className = "mcat-btn py-1.5 rounded-lg text-[11px] font-extrabold bg-emerald-700 text-white";
+                renderMarketsAndStores();
+            };
+
+            window.saveNewMarketPrice = function (e) {
+                e.preventDefault();
+                const city = document.getElementById("mkt-modal-city").value;
+                const rubro = document.getElementById("mkt-modal-rubro").value;
+                const priceUsd = parseFloat(document.getElementById("mkt-modal-price").value);
+                const inferredCat = (rubro.includes("Leche") || rubro.includes("Queso")) ? "LACTEO" : ((rubro.includes("Novillo") || rubro.includes("Carne")) ? "CARNICO" : "AGRICOLA");
+
+                const found = db.markets.find(m => m.city === city && m.rubro === rubro);
+                if (found) {
+                    const diff = (((priceUsd - found.priceUsd) / found.priceUsd) * 100).toFixed(1);
+                    found.change = (diff >= 0 ? "+" : "") + diff + "%";
+                    found.priceUsd = priceUsd;
+                } else {
+                    db.markets.unshift({ city, cat: inferredCat, rubro, priceUsd, change: "Nuevo" });
+                }
+                persist();
+                closeModal("modal-market-price");
+                e.target.reset();
+                renderAll();
+                toast("Cotización actualizada en plaza");
+            };
+
+            window.saveNewAgroStore = function (e) {
+                e.preventDefault();
+                db.agroStores.unshift({
+                    id: Date.now(),
+                    name: document.getElementById("st-name").value,
+                    zone: document.getElementById("st-zone").value,
+                    phone: document.getElementById("st-phone").value,
+                    specialty: document.getElementById("st-specialty").value
+                });
+                persist();
+                closeModal("modal-agro-store");
+                e.target.reset();
+                renderMarketsAndStores();
+                toast("Tienda agropecuaria agregada");
+            };
+
+            window.downloadBackupJSON = function () {
+                const payload = { author: _AUTHOR_OWNER.name, copyright: "© 2026 Jhan Cerrada", exportedAt: new Date().toISOString(), data: db };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+                const a = document.createElement("a");
+                a.href = URL.createObjectURL(blob);
+                a.download = `AgroGestionVE_Fincas_JhanCerrada_${new Date().toISOString().split("T")[0]}.json`;
+                a.click();
+                toast("Respaldo JSON descargado");
+            };
+
+            // =================================================================
+            // PWA MANIFEST DINÁMICO, INSTALACIÓN ANDROID Y ENLACE COMPARTIBLE
+            // =================================================================
+            let _deferredPwaPrompt = null;
+
+            function setupDynamicPwaManifest() {
+                try {
+                    const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#13331f"/><path fill="#fbbf24" d="M96 42c-22 24-36 45-36 68 0 21 16 38 36 38s36-17 36-38c0-23-14-44-36-68zm0 92c-12 0-22-10-22-24 0-14 8-28 22-45 14 17 22 31 22 45 0 14-10 24-22 24z"/></svg>`;
+                    const manifest = {
+                        name: "AgroGestión VE — Fincas",
+                        short_name: "AgroGestión VE",
+                        description: "Gestión agropecuaria offline para fincas en Venezuela. Autor: Jhan Cerrada.",
+                        start_url: "./",
+                        display: "standalone",
+                        background_color: "#13331f",
+                        theme_color: "#13331f",
+                        icons: [
+                            { src: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(iconSvg), sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" }
+                        ]
+                    };
+                    const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+                    const link = document.getElementById("pwa-manifest-link");
+                    if (link) link.href = URL.createObjectURL(blob);
+                } catch (_) {}
+            }
+
+            window.addEventListener("beforeinstallprompt", function (e) {
+                e.preventDefault();
+                _deferredPwaPrompt = e;
+                const btn = document.getElementById("btn-pwa-install");
+                if (btn) btn.textContent = "Instalar App Android";
+            });
+
+            window.openAndroidLinkModal = function () {
+                const currentUrl = window.location.href || "";
+                const isHttp = /^https?:\/\//i.test(currentUrl);
+                const shareInput = document.getElementById("android-share-url");
+                const hintEl = document.getElementById("android-url-hint");
+                const installBtn = document.getElementById("btn-pwa-install");
+
+                if (isHttp) {
+                    shareInput.value = currentUrl;
+                    hintEl.textContent = "Listo para compartir por WhatsApp o abrir en Android Chrome.";
+                } else {
+                    shareInput.value = "https://tu-usuario.github.io/agrogestion-ve/agrogestion_ve_android.html";
+                    hintEl.textContent = "Estás en archivo local. Sube este .HTML a GitHub Pages/Netlify para obtener un enlace público.";
+                }
+
+                if (installBtn) {
+                    installBtn.textContent = _deferredPwaPrompt ? "Instalar App Android" : "Ver Menú ⋮ Chrome";
+                }
+                openModal("modal-android-link");
+            };
+
+            window.copyAndroidShareUrl = function () {
+                const input = document.getElementById("android-share-url");
+                if (!input) return;
+                input.select();
+                document.execCommand("copy");
+                toast("Enlace Android copiado");
+            };
+
+            window.triggerPwaInstall = async function () {
+                if (_deferredPwaPrompt) {
+                    _deferredPwaPrompt.prompt();
+                    await _deferredPwaPrompt.userChoice;
+                    _deferredPwaPrompt = null;
+                    closeModal("modal-android-link");
+                    toast("Instalación Android iniciada");
+                } else {
+                    toast("En Chrome Android: toca ⋮ → Instalar aplicación");
+                }
+            };
+
+            window.downloadStandaloneHtml = function () {
+                const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+                const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+                const a = document.createElement("a");
+                a.href = URL.createObjectURL(blob);
+                a.download = "agrogestion_ve_android.html";
+                a.click();
+                toast("Archivo agrogestion_ve_android.html descargado");
+            };
+
+            window.importBackupJSON = function (event) {
+                const file = event.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    try {
+                        const imported = JSON.parse(e.target.result);
+                        const extracted = imported.data ? imported.data : imported;
+                        if (extracted && extracted.bcvRate) {
+                            db = extracted;
+                            persist();
+                            initSelects();
+                            renderAll();
+                            toast("Respaldo restaurado");
+                        }
+                    } catch (err) { toast("Error al leer JSON"); }
+                };
+                reader.readAsText(file);
+            };
+
+            // =================================================================
+            // INICIALIZACIÓN MAESTRA
+            // =================================================================
+            function initSelects() {
+                document.getElementById("global-city-select").innerHTML = CITIES_VE.map(c =>
+                    `<option value="${c}" ${c === db.selectedCity ? "selected" : ""}>${c}</option>`
+                ).join("");
+
+                document.getElementById("new-lot-rubro").innerHTML = RUBROS_LIST.map(r => `<option value="${r}">${r}</option>`).join("");
+                document.getElementById("mkt-modal-city").innerHTML = CITIES_VE.map(c => `<option value="${c}">${c}</option>`).join("");
+                document.getElementById("mkt-modal-rubro").innerHTML = RUBROS_LIST.map(r => `<option value="${r}">${r}</option>`).join("");
+
+                const lsCat = document.getElementById("ls-cat-select");
+                const calcCat = document.getElementById("calc-meat-cat");
+                const optionsHtml = db.livestockPrices.map(x => `<option value="${x.id}">${x.category}</option>`).join("");
+                lsCat.innerHTML = optionsHtml;
+                calcCat.innerHTML = optionsHtml;
+                loadSelectedLivestockPrice();
+            }
+
+            function renderAll() {
+                document.getElementById("bcv-input").value = Number(db.bcvRate).toFixed(2);
+                document.getElementById("usdt-input").value = Number(db.usdtRate).toFixed(2);
+                const spread = db.bcvRate > 0 ? (((db.usdtRate - db.bcvRate) / db.bcvRate) * 100).toFixed(1) : "0.0";
+                document.getElementById("rate-spread-badge").textContent = `${spread}%`;
+
+                renderTicker();
+                renderDashboard();
+                renderAgroLots();
+                renderDairyAndLivestock();
+                renderSanitaryAndSupplies();
+                renderMarketsAndStores();
+            }
+
+            window.onload = function () {
+                setupDynamicPwaManifest();
+                checkLicenseValidity();
+                initSelects();
+                renderAll();
+                switchScreen(db.activeScreen || "dashboard");
+            };
+        })();
+    </script>
+</body>
+</html>
